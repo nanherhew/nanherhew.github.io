@@ -328,7 +328,10 @@
     state.ageAccepted = false;
     $('adultGallery').hidden = true;
     $('openAdultGate').innerHTML = 'Open 18+ gallery <span aria-hidden="true">↗</span>';
-    if ($('lightbox').open && state.lightboxAdult) $('lightbox').close();
+    if ($('lightbox').open && state.lightboxAdult) {
+      state.lightboxOrigin = $('revokeAccess');
+      $('lightbox').close();
+    }
     announce('Adult access revoked. The public SFW archive remains open.');
     setTrace('ADULT VAULT / SESSION CLOSED');
     document.querySelector('#adult-archive').scrollIntoView({behavior:reduceMotion ? 'instant' : 'smooth', block:'start'});
