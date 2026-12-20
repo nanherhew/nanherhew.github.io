@@ -18,17 +18,17 @@
 
   const work = [
     {fileId:'01.jpg', src:'./arts/01.jpg', thumb:'./arts/thumbs/01.jpg', point:[7,20], title:'Portrait', detail:'Selected work · 01', category:'characters', featured:true, alt:'Portrait illustration by Nanher Hew, with a deep blue background'},
-    {fileId:'02.jpg', src:'./arts/02.jpg', thumb:'./arts/thumbs/02.jpg', point:[34,15], title:'Furry character', detail:'Selected work · 02', category:'commissions', featured:true, alt:'Furry character illustration by Nanher Hew'},
-    {fileId:'03.jpg', src:'./arts/03.jpg', thumb:'./arts/thumbs/03.jpg', point:[65,20], title:'Bara character', detail:'Selected work · 03', category:'bara', featured:true, alt:'Bara character illustration by Nanher Hew'},
     {fileId:'04.jpg', src:'./arts/04.jpg', thumb:'./arts/thumbs/04.jpg', point:[91,20], title:'Character study', detail:'Selected work · 04', category:'characters', featured:true, alt:'Character illustration by Nanher Hew'},
-    {fileId:'05.jpg', src:'./arts/05.jpg', thumb:'./arts/thumbs/05.jpg', point:[16,53], title:'Archive drawing', detail:'Artwork · 05', category:'characters', alt:'Character artwork from Nanher Hew’s archive, piece 05'},
-    {fileId:'06.jpg', src:'./arts/06.jpg', thumb:'./arts/thumbs/06.jpg', point:[42,60], title:'Archive drawing', detail:'Artwork · 06', category:'characters', alt:'Character artwork from Nanher Hew’s archive, piece 06'},
-    {fileId:'07.jpg', src:'./arts/07.jpg', thumb:'./arts/thumbs/07.jpg', point:[72,52], title:'Archive drawing', detail:'Artwork · 07', category:'bara', alt:'Bara artwork from Nanher Hew’s archive, piece 07'},
-    {fileId:'08.jpg', src:'./arts/08.jpg', thumb:'./arts/thumbs/08.jpg', point:[93,68], title:'Archive drawing', detail:'Artwork · 08', category:'bara', alt:'Bara artwork from Nanher Hew’s archive, piece 08'},
-    {fileId:'02.jpg', src:'./arts/02.jpg', thumb:'./arts/thumbs/02.jpg', point:[26,85], title:'Commission for @bjoern90', detail:'Client commission · 01', category:'commissions', alt:'Commission artwork by Nanher Hew for @bjoern90'},
-    {fileId:'03.jpg', src:'./arts/03.jpg', thumb:'./arts/thumbs/03.jpg', point:[62,85], title:'Commission for @outdoowpumpkin9', detail:'Client commission · 02', category:'commissions', alt:'Commission artwork by Nanher Hew for @outdoowpumpkin9'},
-    {fileId:'wip01.jpg', src:'./arts/wip01.jpg', thumb:'./arts/thumbs/wip01.jpg', point:[49,35], title:'Work in progress', detail:'In progress · 01', category:'wips', alt:'Work in progress from Nanher Hew’s archive, piece 01'},
-    {fileId:'wip02.jpg', src:'./arts/wip02.jpg', thumb:'./arts/thumbs/wip02.jpg', point:[83,87], title:'Work in progress', detail:'In progress · 02', category:'wips', alt:'Work in progress from Nanher Hew’s archive, piece 02'}
+    {fileId:'05.jpg', src:'./arts/05.jpg', thumb:'./arts/thumbs/05.jpg', point:[16,53], title:'Blue-hour sketch', detail:'Artwork · 05', category:'characters', alt:'Blue character illustration from Nanher Hew’s archive, piece 05'},
+    {fileId:'06.jpg', src:'./arts/06.jpg', thumb:'./arts/thumbs/06.jpg', point:[42,60], title:'Wolf portrait', detail:'Artwork · 06', category:'characters', alt:'Wolf-like character portrait from Nanher Hew’s archive, piece 06'},
+    {fileId:'08.jpg', src:'./arts/08.jpg', thumb:'./arts/thumbs/08.jpg', point:[72,52], title:'Bara character study', detail:'Artwork · 08', category:'bara', alt:'Clothed muscular character portrait from Nanher Hew’s archive, piece 08'},
+    {fileId:'wip02.jpg', src:'./arts/wip02.jpg', thumb:'./arts/thumbs/wip02.jpg', point:[83,87], title:'Portrait sketch', detail:'In progress · 02', category:'wips', alt:'Bearded character head study from Nanher Hew’s archive'}
+  ];
+  const adultWork = [
+    {fileId:'02.jpg', src:'./arts/02.jpg', thumb:'./arts/thumbs/02.jpg', point:[34,15], title:'Furry character', detail:'Selected work · 02', category:'commissions', alt:'Furry character illustration by Nanher Hew'},
+    {fileId:'03.jpg', src:'./arts/03.jpg', thumb:'./arts/thumbs/03.jpg', point:[65,20], title:'Bara character', detail:'Selected work · 03', category:'bara', alt:'Bara character illustration by Nanher Hew'},
+    {fileId:'07.jpg', src:'./arts/07.jpg', thumb:'./arts/thumbs/07.jpg', point:[72,52], title:'Archive drawing', detail:'Artwork · 07', category:'bara', alt:'Adult bara artwork from Nanher Hew’s archive, piece 07'},
+    {fileId:'wip01.jpg', src:'./arts/wip01.jpg', thumb:'./arts/thumbs/wip01.jpg', point:[49,35], title:'Figure sketch', detail:'In progress · 01', category:'wips', alt:'Mature character figure sketch from Nanher Hew’s archive'}
   ];
   const categoryLabels = {
     characters:'character',
@@ -44,7 +44,9 @@
   };
 
   const state = {
+    archiveEntered: false,
     ageAccepted: false,
+    lightboxAdult: false,
     consent: readConsent(),
     filter: 'all',
     searchQuery: '',
@@ -96,7 +98,7 @@
 
   function init() {
     const savedFilter = hasPreferences() ? storage.get('nh-gallery-filter') : null;
-    const validFilters = ['all','characters','bara','commissions','wips'];
+    const validFilters = ['all','characters','bara','wips'];
     if (savedFilter && validFilters.includes(savedFilter)) state.filter = savedFilter;
     const savedVolume = hasPreferences() ? Number(storage.get('nh-audio-level')) : 18;
     state.audioVolume = Number.isFinite(savedVolume) ? Math.max(0, Math.min(100, savedVolume)) : 18;
@@ -132,45 +134,44 @@
   function setupAgeGate() {
     const dialog = $('ageGate');
     dialog.hidden = true;
-    state.ageAccepted = storage.get('nh-age-declared-v1', 'session') === 'yes';
-    if (state.ageAccepted) {
-      document.body.classList.remove('state-locked');
-      if (location.hash === '#cookie-settings') openCookieSettings();
-      else showCookieNotice();
-    }
-    dialog.addEventListener('cancel', (event) => {
-      if (!state.ageAccepted) {
-        event.preventDefault();
-        announce('Access remains restricted until the age notice is accepted or declined.');
-      }
+    state.ageAccepted = storage.get('nh-adult-age-declared-v2', 'session') === 'yes';
+    if (state.ageAccepted) revealAdultGallery();
+    dialog.addEventListener('cancel', () => {
+      dialog.hidden = true;
+      state.ageGateOrigin = null;
     });
     $('ageEnter').addEventListener('click', () => {
-      const ageEnter = $('ageEnter');
-      if (ageEnter.disabled) return;
-      if (state.ageAccepted) {
-        ageEnter.disabled = true;
-        if (dialog.open) dialog.close();
-        dialog.hidden = true;
-        state.ageGateOrigin = null;
-        return;
-      }
-      ageEnter.disabled = true;
-      storage.set('nh-age-declared-v1', 'yes', 'session');
+      if ($('ageEnter').disabled) return;
+      $('ageEnter').disabled = true;
+      storage.set('nh-adult-age-declared-v2', 'yes', 'session');
       state.ageAccepted = true;
-      document.body.classList.remove('state-locked');
-      document.body.classList.add('archive-awake');
-      $('accessSequence').hidden = true;
       if (dialog.open) dialog.close();
       dialog.hidden = true;
-      const focusTarget = state.ageGateOrigin === $('beginAccess')
-        ? document.querySelector('.intro__links a')
-        : state.ageGateOrigin;
+      revealAdultGallery();
+      const focusTarget = $('adultArtGrid').querySelector('button') || $('openAdultGate');
       state.ageGateOrigin = null;
-      window.requestAnimationFrame(() => focusTarget && focusTarget.focus({preventScroll:true}));
-      if (location.hash === '#cookie-settings') openCookieSettings();
-      announce('Age declaration recorded for this browser session. Your age was not verified.');
-      setTrace('ACCESS CONTROL / SESSION AUTHORIZED');
+      window.requestAnimationFrame(() => focusTarget.focus({preventScroll:true}));
+      announce('Adult access declared for this browser session. Age was not verified.');
+      setTrace('ADULT VAULT / SESSION OPEN');
       triggerInterference('fracture');
+    });
+    $('ageLeave').addEventListener('click', () => {
+      if (dialog.open) dialog.close();
+      dialog.hidden = true;
+      const origin = state.ageGateOrigin;
+      state.ageGateOrigin = null;
+      origin && origin.focus({preventScroll:true});
+      announce('The adult archive remains closed.');
+    });
+    $('openAdultGate').addEventListener('click', () => {
+      if (state.ageAccepted) {
+        const gallery = $('adultGallery');
+        gallery.hidden = !gallery.hidden;
+        $('openAdultGate').innerHTML = gallery.hidden ? 'Open 18+ gallery <span aria-hidden="true">↗</span>' : 'Close 18+ gallery <span aria-hidden="true">↗</span>';
+        if (!gallery.hidden) gallery.scrollIntoView({behavior:reduceMotion ? 'instant' : 'smooth', block:'start'});
+        return;
+      }
+      openAgeGate($('openAdultGate'));
     });
     $('reviewAccessNotice').addEventListener('click', () => {
       if (!dialog.open) openAgeGate($('reviewAccessNotice'));
@@ -180,7 +181,14 @@
 
   function setupAccessSequence() {
     const sequence = $('accessSequence');
-    sequence.hidden = state.ageAccepted;
+    state.archiveEntered = storage.get('nh-archive-entered-v2', 'session') === 'yes';
+    sequence.hidden = state.archiveEntered;
+    if (state.archiveEntered) {
+      document.body.classList.remove('state-locked');
+      document.body.classList.add('archive-awake', 'vaporwave-interior');
+      showCookieNotice();
+      if (location.hash === '#cookie-settings') openCookieSettings();
+    }
     const wake = () => {
       if (sequence.hidden || sequence.dataset.stage !== 'wake') return;
       sequence.dataset.stage = 'opening';
@@ -195,7 +203,7 @@
         sequence.dataset.stage = 'granted';
         $('beginClearance').focus({preventScroll:true});
         setTrace('MIND ARCHIVE / HANDSHAKE COMPLETE');
-        announce('Mind access granted. Review the restricted adult content notice to continue.');
+        announce('System handshake complete. The SFW mind archive is ready.');
       };
       if (reduceMotion) revealClearance();
       else {
@@ -219,13 +227,33 @@
     });
     $('beginClearance').addEventListener('click', () => {
       if (sequence.dataset.stage !== 'granted') return;
-      setTrace('ACCESS CONTROL / CLEARANCE REVIEW');
-      announce('Opening the real adult access declaration.');
-      triggerInterference('cut', () => {
-        sequence.hidden = true;
-        openAgeGate($('beginClearance'));
-      });
+      sequence.dataset.stage = 'entering';
+      $('beginClearance').disabled = true;
+      setTrace('NH.OS / ENTERING INNER SPACE');
+      announce('Entering the vaporwave mind archive.');
+      if (state.audioPlaying) playSoftTone(196);
+      if (reduceMotion) finishArchiveEntry();
+      else {
+        document.body.classList.add('system-entering');
+        $('systemTransition').hidden = false;
+        window.setTimeout(finishArchiveEntry, 1650);
+      }
     });
+    function finishArchiveEntry() {
+      if (state.archiveEntered) return;
+      state.archiveEntered = true;
+      storage.set('nh-archive-entered-v2', 'yes', 'session');
+      $('systemTransition').hidden = true;
+      document.body.classList.remove('system-entering', 'state-locked');
+      document.body.classList.add('archive-awake', 'vaporwave-interior');
+      sequence.hidden = true;
+      showCookieNotice();
+      const target = document.querySelector('.intro__links a');
+      window.requestAnimationFrame(() => target && target.focus({preventScroll:true}));
+      announce('Archive entered. Six SFW art records are ready.');
+      setTrace('VAPORWAVE INTERIOR / LINKED');
+      if (state.audioPlaying) window.setTimeout(() => playSoftTone(293.66), 140);
+    }
   }
 
   function setupVoiceIntroduction() {
@@ -296,31 +324,14 @@
   }
 
   function revokeSessionAccess() {
-    storage.remove('nh-age-declared-v1', 'session');
+    storage.remove('nh-adult-age-declared-v2', 'session');
     state.ageAccepted = false;
-    document.body.classList.remove('archive-awake');
-    if (state.audioPlaying) stopAudio();
-    if ($('lightbox').open) $('lightbox').close();
-    if (state.motionHandler) {
-      window.removeEventListener('deviceorientation', state.motionHandler);
-      state.motionHandler = null;
-      $('heroPortrait').style.transform = '';
-      $('motionToggle').setAttribute('aria-pressed', 'false');
-    }
-    state.directoryOpen = false;
-    $('systemDirectory').hidden = true;
-    $('directoryToggle').setAttribute('aria-expanded', 'false');
-    $('directoryToggle').setAttribute('aria-label', 'Open access nodes');
-    $('directoryToggle').querySelector('span').textContent = '+';
-    state.monitorOpen = false;
-    $('studioMonitor').hidden = true;
-    $('monitorToggle').setAttribute('aria-expanded', 'false');
-    $('monitorToggle').setAttribute('aria-label', 'Open mind monitor');
-    $('monitorToggle').querySelector('span').textContent = '+';
-    $('accessSequence').hidden = true;
-    document.body.classList.add('state-locked');
-    openAgeGate($('revokeAccess'));
-    announce('Session access revoked. The restricted access notice is open.');
+    $('adultGallery').hidden = true;
+    $('openAdultGate').innerHTML = 'Open 18+ gallery <span aria-hidden="true">↗</span>';
+    if ($('lightbox').open && state.lightboxAdult) $('lightbox').close();
+    announce('Adult access revoked. The public SFW archive remains open.');
+    setTrace('ADULT VAULT / SESSION CLOSED');
+    document.querySelector('#adult-archive').scrollIntoView({behavior:reduceMotion ? 'instant' : 'smooth', block:'start'});
   }
 
   function openAgeGate(origin) {
@@ -388,6 +399,42 @@
     }
     if ($('cookieDialog').open) $('cookieDialog').close();
     announce('Privacy choices saved.');
+  }
+
+  function renderAdultGallery() {
+    const grid = $('adultArtGrid');
+    if (!grid) return;
+    grid.replaceChildren();
+    adultWork.forEach((item, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'art-card art-card--adult';
+      button.setAttribute('aria-label', 'Open adult artwork: ' + item.title + ', ' + item.detail);
+      const image = document.createElement('img');
+      image.src = item.thumb || item.src;
+      image.alt = item.alt;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      const caption = document.createElement('span');
+      caption.className = 'art-card__caption';
+      const title = document.createElement('span');
+      title.className = 'art-card__title';
+      title.textContent = item.title;
+      const meta = document.createElement('span');
+      meta.className = 'art-card__meta';
+      meta.textContent = item.fileId + ' · ' + item.detail + ' · 18+';
+      caption.append(title, meta);
+      button.append(image, caption);
+      button.addEventListener('click', () => openLightbox(index, button, adultWork));
+      grid.append(button);
+    });
+    $('adultCount').textContent = String(adultWork.length).padStart(2, '0') + ' WORKS';
+  }
+
+  function revealAdultGallery() {
+    renderAdultGallery();
+    $('adultGallery').hidden = false;
+    $('openAdultGate').innerHTML = 'Close 18+ gallery <span aria-hidden="true">↗</span>';
   }
 
   function renderGallery() {
@@ -613,8 +660,10 @@
       if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener('close', () => {
+      $('lightboxThread').hidden = false;
       state.lightboxOrigin && state.lightboxOrigin.focus({preventScroll:true});
       state.lightboxOrigin = null;
+      state.lightboxAdult = false;
     });
     setupGalleryFilters();
   }
@@ -622,6 +671,7 @@
   function openLightbox(index, origin, items) {
     const records = items || state.visibleWorks;
     if (!records.length) return;
+    state.lightboxAdult = records === adultWork;
     state.lightboxItems = records;
     state.lightboxIndex = index;
     state.lightboxOrigin = origin;
@@ -642,9 +692,11 @@
     $('lightboxCounter').textContent = String(state.lightboxIndex + 1).padStart(2,'0') + ' / ' + String(state.lightboxItems.length).padStart(2,'0');
     $('lightboxAnnouncement').textContent = item.title + ', ' + item.detail;
     $('lightboxThread').textContent = 'Follow the ' + categoryLabels[item.category] + ' thread';
+    $('lightboxThread').hidden = state.lightboxAdult;
   }
 
   function followThread() {
+    if (state.lightboxAdult) return;
     const item = state.lightboxItems[state.lightboxIndex];
     if (!item) return;
     state.lightboxOrigin = null;
@@ -814,7 +866,7 @@
       top:'CORE / IDENTITY RECORD',
       'memory-bank':'MEMORY BANK',
       'identity-record':'CORE / IDENTITY RECORD',
-      'thought-archive':'THOUGHT ARCHIVE / EMPTY',
+      'adult-archive':'ADULT VAULT / SESSION DECLARATION',
       'active-processes':'ACTIVE PROCESSES / ARCHIVED WIP',
       'commission-protocol':'COMMISSION PROTOCOL',
       'external-connections':'EXTERNAL CONNECTIONS',
