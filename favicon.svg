@@ -1,15 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a448bf"/><stop offset=".52" stop-color="#ef5aa9"/><stop offset="1" stop-color="#ffb255"/></linearGradient>
-    <linearGradient id="frame" x2="1" y2="1"><stop stop-color="#fff7e6"/><stop offset="1" stop-color="#d6b6d4"/></linearGradient>
-  </defs>
-  <rect x="3" y="4" width="58" height="56" rx="5" fill="#312248"/>
-  <rect x="7" y="8" width="50" height="48" rx="3" fill="url(#frame)"/>
-  <path d="M9 10h46v8H9z" fill="#655080"/>
-  <circle cx="14" cy="14" r="1.4" fill="#f6a74e"/><circle cx="19" cy="14" r="1.4" fill="#f486b8"/>
-  <path d="M11 22h42v29H11z" fill="url(#sky)"/>
-  <circle cx="32" cy="35" r="11" fill="#ffc56e"/>
-  <path d="M11 39h42M11 44h42M11 49h42M16 22v29M23 22v29M32 22v29M41 22v29M48 22v29" stroke="#703c9e" stroke-width=".8" opacity=".78"/>
-  <path d="M11 42l8-4 5 3 8-5 7 5 6-3 8 4v9H11z" fill="#2f2653"/>
-  <path d="M11 47h42M11 51h42" stroke="#83eee0" stroke-width=".8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe65a"/><stop offset=".5" stop-color="#ff49ca"/><stop offset="1" stop-color="#813aff"/></linearGradient></defs>
+  <rect width="64" height="64" fill="#080712"/>
+  <path d="M3 3h58v58H3z" fill="#100d21" stroke="#38f5ed" stroke-width="2"/>
+  <path d="M7 7h50v7H7z" fill="#21153a"/>
+  <path d="M10 10h3v2h-3zm7 0h3v2h-3zm31 0h6v2h-6z" fill="#ff3bd2"/>
+  <circle cx="32" cy="32" r="15" fill="url(#sun)"/>
+  <path d="M17 32h30M19 37h26M22 42h20" stroke="#190e2c" stroke-width="2"/>
+  <path d="M8 44h48M8 49h48M8 54h48M14 40v16M22 40v16M32 40v16M42 40v16M50 40v16" stroke="#4f42ff" stroke-width="1"/>
+  <path d="M8 48h48M8 53h48" stroke="#38f5ed" stroke-width="1"/>
+  <path d="M7 7v7M7 7h7M57 7v7M50 7h7M7 57v-7M7 57h7M57 57v-7M50 57h7" stroke="#ff3bd2" stroke-width="1"/>
 </svg>
