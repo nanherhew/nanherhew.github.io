@@ -3,20 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#030307">
-  <meta name="color-scheme" content="dark">
-  <meta name="description" content="A classified archive interface containing Nanher Hew's visual memories, identity record, works in progress and commission protocol.">
+  <meta name="theme-color" content="#f6e7d1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Enter Nanher Hew’s vaporwave mental archive: character art, process notes and commissions. Adult work is behind a separate 18+ declaration.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Nanher Hew — Classified Consciousness Archive">
-  <meta property="og:description" content="Establish a connection with a contained digital consciousness and explore its archive of art, memory and association.">
+  <meta property="og:title" content="Nanher Hew — Vaporwave Mental Archive">
+  <meta property="og:description" content="Cross the system gate and explore Nanher Hew’s vaporwave art archive.">
   <meta property="og:url" content="https://nanherhew.github.io/">
   <meta property="og:image" content="https://nanherhew.github.io/arts/01.jpg">
   <link rel="canonical" href="https://nanherhew.github.io/">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Nanher Hew — Classified Consciousness Archive</title>
-  <link rel="icon" href="./favicon.png" type="image/png">
+  <title>Nanher Hew — Vaporwave Mental Archive</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="./arts/hero.PNG" fetchpriority="high">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./vaporwave.css">
   <script src="./script.js" defer></script>
 </head>
 <body class="state-locked">
@@ -44,17 +45,19 @@
         <div class="access-sequence__granted" id="accessGranted" hidden aria-live="polite">
           <p class="access-sequence__stage-label"><span class="signal-mark" aria-hidden="true"></span> SYSTEM HANDSHAKE COMPLETE</p>
           <h2>MIND ACCESS<br><em>GRANTED.</em></h2>
-          <p>The archive is ready. Review its adult-content notice before entering the visual memory bank.</p>
-          <button id="beginClearance" class="button button--fill" type="button">Review +18 access notice <span aria-hidden="true">↗</span></button>
+          <p>The outer system is open. Step through the signal to enter the SFW art archive; the adult vault has its own separate gate.</p>
+          <button id="beginClearance" class="button button--fill" type="button">Enter the archive <span aria-hidden="true">↗</span></button>
         </div>
       </div>
-      <div class="access-sequence__footer"><span>CLASSIFIED SYSTEM / USER-INITIATED CONNECTION</span><span>AGE CLEARANCE REQUIRED · NH-01</span></div>
+      <div class="access-sequence__footer"><span>CLASSIFIED SYSTEM / USER-INITIATED CONNECTION</span><span>SFW ARCHIVE / USER INITIATED · NH-01</span></div>
     </div>
   </section>
 
+  <div class="system-transition" id="systemTransition" aria-hidden="true" hidden><span class="system-transition__flash"></span><span class="system-transition__horizon"></span><span class="system-transition__label">MIND ARCHIVE / ENTERING INNER SPACE</span><span class="system-transition__coordinates">NH-01 · SIGNAL LOCKED</span></div>
+
   <header class="site-header">
     <a class="wordmark" href="#top" aria-label="Nanher Hew, return to the consciousness core"><span class="wordmark__glyph" lang="zh" aria-hidden="true">文</span><span>NANHER HEW <small>NH-01</small></span></a>
-    <div class="system-presence"><span class="system-presence__dot" aria-hidden="true"></span><span>MIND ARCHIVE / LINKED</span><strong id="systemTrace">CORE PRESENT · ACCESS OPEN</strong></div>
+    <div class="system-presence"><span class="system-presence__dot" aria-hidden="true"></span><span>VAPORWAVE ARCHIVE / LINKED</span><strong id="systemTrace">CORE PRESENT · ACCESS OPEN</strong></div>
     <div class="header-actions">
       <button id="directoryToggle" class="icon-button" type="button" aria-expanded="false" aria-controls="systemDirectory" aria-label="Open access nodes">[<span aria-hidden="true">+</span>] Access Nodes</button>
       <button id="monitorToggle" class="icon-button" type="button" aria-expanded="false" aria-controls="studioMonitor" aria-label="Open mind monitor">[<span aria-hidden="true">+</span>] Mind Monitor</button>
@@ -66,8 +69,8 @@
     <div class="system-directory__header"><div><p class="eyebrow">NH.OS / ACCESS NODES</p><strong>Mind address index</strong></div><button id="directoryClose" class="text-button" type="button" aria-label="Close access nodes">×</button></div>
     <nav class="system-directory__nav" aria-label="Explore the contained consciousness">
       <a href="#top" data-route="top"><span>CORE</span><small>Identity record</small></a>
-      <a href="#memory-bank" data-route="memory-bank"><span>MEMORY BANK</span><small><b id="directoryWorkCount">12</b> artwork records</small></a>
-      <a href="#thought-archive" data-route="thought-archive"><span>THOUGHT ARCHIVE</span><small>No text records shared</small></a>
+      <a href="#memory-bank" data-route="memory-bank"><span>MEMORY BANK</span><small><b id="directoryWorkCount">06</b> SFW records</small></a>
+      <a href="#adult-archive" data-route="adult-archive"><span>ADULT VAULT / 18+</span><small>Separate self-declaration</small></a>
       <a href="#active-processes" data-route="active-processes"><span>ACTIVE PROCESSES</span><small><b id="directoryProcessCount">02</b> works in progress</small></a>
       <a href="#association-index" data-route="association-index"><span>ASSOCIATION INDEX</span><small>Category connections</small></a>
       <a href="#external-connections" data-route="external-connections"><span>EXTERNAL CONNECTIONS</span><small>Five outgoing channels</small></a>
@@ -116,7 +119,7 @@
       </div>
       <aside class="intro__archive-window" aria-label="Archive index quick access">
         <div class="intro__archive-window-head"><span>IMAGE MEMORY / INDEX</span><span class="intro__archive-live">OPEN</span></div>
-        <div class="intro__archive-window-count"><strong>12</strong><span>IMAGE RECORDS<br>IN THE MEMORY BANK</span></div>
+        <div class="intro__archive-window-count"><strong>06</strong><span>SFW WORKS<br>IN THE MEMORY BANK</span></div>
         <a href="#memory-bank">SCAN IMAGE BANK <span aria-hidden="true">↘</span></a>
       </aside>
       <div class="intro__vertical" aria-hidden="true">CHARACTERS · MEMORY · FORM</div>
@@ -125,17 +128,16 @@
     <section class="work-section page-section" id="memory-bank" aria-labelledby="workTitle" data-section="memory-bank">
       <div class="section-head">
         <div><p class="eyebrow">MEMORY BANK / INDEXED RECORDS</p><h2 id="workTitle">MEMORY<br><em>BANK.</em></h2></div>
-        <p class="section-head__note">Each image is a stored record. Search by file, category or client attribution, or follow the archive's existing category connections.</p>
+        <p class="section-head__note">Six selected SFW records, filed by character, sketch and process. Every image is made by Nanher; open a card to see the full piece.</p>
       </div>
       <div class="work-tools">
         <div class="filter-list" id="workFilters" role="group" aria-label="Filter artwork">
           <button class="filter-chip is-active" type="button" aria-pressed="true" data-filter="all">Everything</button>
           <button class="filter-chip" type="button" aria-pressed="false" data-filter="characters">Characters</button>
           <button class="filter-chip" type="button" aria-pressed="false" data-filter="bara">Bara</button>
-          <button class="filter-chip" type="button" aria-pressed="false" data-filter="commissions">Commissions</button>
           <button class="filter-chip" type="button" aria-pressed="false" data-filter="wips">In progress</button>
         </div>
-        <div class="work-tools__right"><span id="workCount" class="work-count" aria-live="polite">12 pieces</span><button id="surpriseButton" class="text-link" type="button">Surprise me <span aria-hidden="true">↗</span></button></div>
+        <div class="work-tools__right"><span id="workCount" class="work-count" aria-live="polite">6 pieces</span><button id="surpriseButton" class="text-link" type="button">Surprise me <span aria-hidden="true">↗</span></button></div>
       </div>
       <div class="archive-search">
         <label for="archiveSearch">FIND A RECORD</label>
@@ -161,6 +163,23 @@
       <div class="art-grid" id="artGrid" aria-live="polite"></div>
     </section>
 
+    <section class="adult-section page-section" id="adult-archive" aria-labelledby="adultTitle" data-section="adult-archive">
+      <div class="adult-section__paper">
+        <div class="adult-section__label"><span class="adult-section__stamp">18+</span><span>SEALED FOLDER / NH-ADULT</span><span class="adult-section__status"><i aria-hidden="true"></i> USER-OPENED</span></div>
+        <div class="adult-section__copy">
+          <p class="eyebrow">SEPARATE ROOM / ADULT ARTWORK</p>
+          <h2 id="adultTitle">THE<br><em>AFTERHOURS</em><br>ARCHIVE.</h2>
+          <p>Some character pieces include nudity or mature themes. This gallery stays closed until you confirm you are 18 or older. You can close it again or revoke the session declaration at any time.</p>
+          <button id="openAdultGate" class="button button--dark" type="button">Open 18+ gallery <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="adult-section__window" aria-hidden="true"><span class="adult-section__window-top">NH.EXE / ENCRYPTED VIEW</span><span class="adult-section__window-art">✳</span><span>CONTENT WARNING<br>NUDITY · MATURE THEMES</span></div>
+      </div>
+      <div id="adultGallery" class="adult-gallery" hidden>
+        <div class="adult-gallery__head"><div><p class="eyebrow">DECLARATION ACTIVE / SESSION ONLY</p><h3>ADULT RECORDS</h3></div><span id="adultCount">04 WORKS</span></div>
+        <div class="art-grid adult-gallery__grid" id="adultArtGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
     <section class="about-section page-section" id="identity-record" aria-labelledby="aboutTitle" data-section="identity-record">
       <div class="about-section__art">
         <img src="./arts/hero.PNG" alt="A pencil sketch of a broad, smiling character raising one arm" loading="lazy" decoding="async">
@@ -176,13 +195,8 @@
       </div>
     </section>
 
-    <section class="thought-section page-section" id="thought-archive" aria-labelledby="thoughtTitle" data-section="thought-archive">
-      <div class="thought-archive__header"><p class="eyebrow">THOUGHT ARCHIVE / TEXT RECORDS</p><span class="thought-archive__count">0 SHARED RECORDS</span></div>
-      <div class="thought-archive__body"><span class="thought-archive__glyph" lang="zh" aria-hidden="true">文</span><div><h2 id="thoughtTitle">No text memories<br><em>shared here yet.</em></h2><p>This directory is reserved for ideas, notes or process text that Nanher chooses to share. No private thoughts are inferred or generated for this archive.</p></div></div>
-    </section>
-
     <section class="process-section page-section" id="active-processes" aria-labelledby="processTitle" data-section="active-processes">
-      <div class="section-head"><div><p class="eyebrow">ACTIVE PROCESSES / SOURCE FILES</p><h2 id="processTitle">WORK<br><em>IN PROGRESS.</em></h2></div><p class="section-head__note">These two records are labeled as works in progress in the supplied archive. Their status here reflects that label only; no schedule or completion state is available.</p></div>
+      <div class="section-head"><div><p class="eyebrow">ACTIVE PROCESSES / SOURCE FILES</p><h2 id="processTitle">WORK<br><em>IN PROGRESS.</em></h2></div><p class="section-head__note">This sketch is filed as a work in progress. Its status here reflects that label only; no schedule or completion state is available.</p></div>
       <div id="processRecords" class="process-records" aria-live="polite"></div>
     </section>
 
@@ -203,7 +217,7 @@
         </div>
         <div class="commission-side">
           <div class="commission-sample">
-            <img src="./arts/thumbs/03.jpg" alt="Commission sample: a character illustration by Nanher Hew" loading="lazy" decoding="async">
+            <img src="./arts/thumbs/04.jpg" alt="Commission sample: a character illustration by Nanher Hew" loading="lazy" decoding="async">
             <span>COMMISSION SAMPLE · 03</span>
           </div>
           <div class="price-card addon-card">
@@ -258,8 +272,8 @@
       <div class="system-documents__links"><a href="./legal.html#privacy"><span>01</span><strong>Privacy notice</strong><b aria-hidden="true">↗</b></a><a href="./legal.html#cookies"><span>02</span><strong>Cookies &amp; storage</strong><b aria-hidden="true">↗</b></a><a href="./legal.html#terms"><span>03</span><strong>Site terms</strong><b aria-hidden="true">↗</b></a><a href="./legal.html#commissions-terms"><span>04</span><strong>Commission terms</strong><b aria-hidden="true">↗</b></a><button id="openCookieSettings" class="system-documents__settings" type="button">Open privacy settings <span aria-hidden="true">↗</span></button></div>
     </section>
     <section class="access-control page-section" aria-labelledby="accessControlTitle">
-      <div><p class="eyebrow">ACCESS CONTROL / SESSION AUTHORIZATION</p><h2 id="accessControlTitle">YOUR ACCESS<br><em>REMAINS YOURS.</em></h2><p>The 18+ notice can be reviewed at any time. Authorization lasts for this browser session and can be revoked here.</p></div>
-      <div class="access-control__actions"><button id="reviewAccessNotice" class="text-button" type="button">Review the 18+ notice</button><button id="revokeAccess" class="text-button" type="button">Revoke session access <span aria-hidden="true">↗</span></button></div>
+      <div><p class="eyebrow">ADULT VAULT / SESSION CONTROL</p><h2 id="accessControlTitle">YOU HOLD<br><em>THE KEY.</em></h2><p>The 18+ declaration applies only to this browser session. Review it or revoke it here; the public SFW archive stays open.</p></div>
+      <div class="access-control__actions"><button id="reviewAccessNotice" class="text-button" type="button">Review the 18+ notice</button><button id="revokeAccess" class="text-button" type="button">Revoke adult access <span aria-hidden="true">↗</span></button></div>
     </section>
   </main>
 
@@ -278,15 +292,15 @@
   <dialog id="ageGate" class="modal age-modal" aria-labelledby="ageTitle" aria-describedby="ageDescription">
     <div class="age-modal__mark" aria-hidden="true">18<span>+</span><small>ACCESS<br>CLASS</small></div>
     <div class="age-modal__copy">
-      <div class="age-modal__document-head"><p class="eyebrow">RESTRICTED ACCESS NOTICE / ADULT ARTWORK</p><span>IN-UNIVERSE RECORD · NH-01 / AGE</span></div>
-      <h2 id="ageTitle">Authorize<br>this connection.</h2>
-      <p id="ageDescription">You are about to access the archive of a contained digital consciousness associated with Nanher Hew. It includes artwork that may contain nudity, sexual imagery or other mature themes, intended only for people aged 18 or older.</p>
-      <p class="age-modal__note"><strong>By proceeding, you confirm that you are at least 18 and accept the access conditions.</strong> This is a self-declaration for this browser session; it does not verify your age or identity.</p>
+      <div class="age-modal__document-head"><p class="eyebrow">RESTRICTED FOLDER / ADULT ARTWORK</p><span>NH-01 / AGE DECLARATION</span></div>
+      <h2 id="ageTitle">One more<br>door.</h2>
+      <p id="ageDescription">The Afterhours Archive contains adult character artwork, including nudity and mature themes. Continue only if you are at least 18 years old.</p>
+      <p class="age-modal__note"><strong>By continuing, you declare that you are 18 or older.</strong> This is a session self-declaration, not identity or age verification. Because the site is static, this gate controls the gallery interface and does not secure direct image URLs.</p>
       <div class="modal-actions">
-        <button id="ageEnter" class="button button--fill" type="button">Authorize session access <span aria-hidden="true">↗</span></button>
-        <a id="ageLeave" class="button button--quiet" href="https://www.google.com/" rel="noopener noreferrer" referrerpolicy="no-referrer">Decline and leave</a>
+        <button id="ageEnter" class="button button--fill" type="button">I am 18 or older <span aria-hidden="true">↗</span></button>
+        <button id="ageLeave" class="button button--quiet" type="button">Keep the vault closed</button>
       </div>
-      <p class="age-modal__legal">Stored in session storage only. Close the browser session or use System Documents to revoke access.</p>
+      <p class="age-modal__legal">Saved in session storage only. Close the browser session or revoke access in the archive.</p>
     </div>
   </dialog>
 
