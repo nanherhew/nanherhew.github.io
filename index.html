@@ -16,6 +16,9 @@
   <title>Nanher Hew — Vaporwave Mental Archive</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="./arts/hero.PNG" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./vaporwave.css">
   <script src="./script.js" defer></script>
@@ -58,6 +61,7 @@
   <header class="site-header">
     <a class="wordmark" href="#top" aria-label="Nanher Hew, return to the consciousness core"><span class="wordmark__glyph" lang="zh" aria-hidden="true">文</span><span>NANHER HEW <small>NH-01</small></span></a>
     <div class="system-presence"><span class="system-presence__dot" aria-hidden="true"></span><span>VAPORWAVE ARCHIVE / LINKED</span><strong id="systemTrace">CORE PRESENT · ACCESS OPEN</strong></div>
+    <nav class="site-nav" aria-label="Main navigation"><a href="#memory-bank">ART / 06</a><a href="#identity-record">ABOUT</a><a href="#commission-protocol">COMMISSIONS</a><a href="#adult-archive">NSFW / 18+</a></nav>
     <div class="header-actions">
       <button id="directoryToggle" class="icon-button" type="button" aria-expanded="false" aria-controls="systemDirectory" aria-label="Open access nodes">[<span aria-hidden="true">+</span>] Access Nodes</button>
       <button id="monitorToggle" class="icon-button" type="button" aria-expanded="false" aria-controls="studioMonitor" aria-label="Open mind monitor">[<span aria-hidden="true">+</span>] Mind Monitor</button>
@@ -125,6 +129,30 @@
       <div class="intro__vertical" aria-hidden="true">CHARACTERS · MEMORY · FORM</div>
     </section>
 
+    <section class="signal-deck page-section" id="signal-deck" aria-labelledby="signalDeckTitle">
+      <div class="signal-deck__head">
+        <div><p class="eyebrow">VAPORWAVE TRANSMISSION / 03 FRAMES</p><h2 id="signalDeckTitle">NIGHT<br><em>FEED.</em></h2></div>
+        <p>Late-night city glow, a pool under the palms, and the picture tube between them. Three borrowed frequencies in the archive’s visual weather.</p>
+      </div>
+      <div class="signal-wall">
+        <figure class="signal-window signal-window--city">
+          <div class="signal-window__chrome"><span>01 / CITY SIGNAL</span><i></i><i></i><i></i></div>
+          <img src="https://images.unsplash.com/photo-1631379054647-376f289b059f?auto=format&amp;fit=crop&amp;fm=jpg&amp;ixlib=rb-4.1.0&amp;q=85&amp;w=1800" alt="Neon blue and pink city at night" loading="lazy" decoding="async">
+          <figcaption><strong>AFTER THE LAST TRAIN</strong><span>Photo by <a href="https://unsplash.com/@eduardopastor" target="_blank" rel="noopener noreferrer">Eduardo Pastor</a> / Unsplash</span></figcaption>
+        </figure>
+        <figure class="signal-window signal-window--pool">
+          <div class="signal-window__chrome"><span>02 / DREAM LOOP</span><i></i><i></i><i></i></div>
+          <img src="https://images.unsplash.com/photo-1783696151865-31c6c4918397?auto=format&amp;fit=crop&amp;fm=jpg&amp;ixlib=rb-4.1.0&amp;q=85&amp;w=1500" alt="Purple-lit swimming pool framed by palm trees at dusk" loading="lazy" decoding="async">
+          <figcaption><strong>PRIVATE POOL / 02:84</strong><span>Photo by <a href="https://unsplash.com/@tommasoubezio" target="_blank" rel="noopener noreferrer">Tommaso Ubezio</a> / Unsplash</span></figcaption>
+        </figure>
+        <figure class="signal-window signal-window--water">
+          <div class="signal-window__chrome"><span>03 / SIGNAL LOSS</span><i></i><i></i><i></i></div>
+          <img src="https://images.unsplash.com/photo-1723611188685-80d5a1f6ed31?auto=format&amp;fit=crop&amp;fm=jpg&amp;ixlib=rb-4.1.0&amp;q=85&amp;w=1500" alt="Nighttime pool with neon lights reflected on the water" loading="lazy" decoding="async">
+          <figcaption><strong>STILL DREAMING?</strong><span>Photo by <a href="https://unsplash.com/@tiffy_17" target="_blank" rel="noopener noreferrer">Tiffany Bernarte</a> / Unsplash</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="work-section page-section" id="memory-bank" aria-labelledby="workTitle" data-section="memory-bank">
       <div class="section-head">
         <div><p class="eyebrow">MEMORY BANK / INDEXED RECORDS</p><h2 id="workTitle">MEMORY<br><em>BANK.</em></h2></div>
@@ -167,8 +195,8 @@
       <div class="adult-section__paper">
         <div class="adult-section__label"><span class="adult-section__stamp">18+</span><span>SEALED FOLDER / NH-ADULT</span><span class="adult-section__status"><i aria-hidden="true"></i> USER-OPENED</span></div>
         <div class="adult-section__copy">
-          <p class="eyebrow">SEPARATE ROOM / ADULT ARTWORK</p>
-          <h2 id="adultTitle">THE<br><em>AFTERHOURS</em><br>ARCHIVE.</h2>
+          <p class="eyebrow">NSFW VAULT / ADULT ARTWORK</p>
+          <h2 id="adultTitle">RESTRICTED<br><em>MEMORIES</em><br>/ 18+.</h2>
           <p>Some character pieces include nudity or mature themes. This gallery stays closed until you confirm you are 18 or older. You can close it again or revoke the session declaration at any time.</p>
           <button id="openAdultGate" class="button button--dark" type="button">Open 18+ gallery <span aria-hidden="true">↗</span></button>
         </div>
@@ -217,8 +245,8 @@
         </div>
         <div class="commission-side">
           <div class="commission-sample">
-            <img src="./arts/thumbs/04.jpg" alt="Commission sample: a character illustration by Nanher Hew" loading="lazy" decoding="async">
-            <span>COMMISSION SAMPLE · 03</span>
+            <img src="./arts/thumbs/04.jpg" alt="Character style sample by Nanher Hew" loading="lazy" decoding="async">
+            <span>STYLE SAMPLE · 04</span>
           </div>
           <div class="price-card addon-card">
             <div class="price-card__heading"><span>OPTIONAL ADD-ONS</span><span>LISTED PRICE</span></div>
