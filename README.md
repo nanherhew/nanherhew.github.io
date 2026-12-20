@@ -1,29 +1,30 @@
 # Nanher Hew — The contained consciousness
 
-Sitio estático para GitHub Pages. El visitante establece una conexión mediante una pantalla de acceso clasificado y una declaración de mayoría de edad. El archivo mental organiza el resto de la experiencia: identidad (Core), ilustraciones (Memory Bank), el directorio de pensamientos, procesos WIP, asociaciones, conexiones externas, encargos y documentos del sistema.
+Sitio estático para GitHub Pages. La puerta cyberpunk inicial abre paso a un interior vaporwave con una galería pública SFW, procesos, asociaciones, encargos y documentos. La galería adulta se mantiene cerrada hasta una declaración separada de 18+.
 
 ## Publicar
 
 Cuando quieras publicarlo, copia el contenido de esta carpeta a la raíz del repositorio de GitHub Pages y conserva `arts/`. Este paquete no modifica el sitio en línea.
 
-El sitio espera `favicon.png` en esta misma raíz. Súbelo junto con los archivos del sitio para que aparezca en la pestaña del navegador.
+El sitio usa `favicon.svg` en la raíz. Conserva ese archivo junto con `index.html`, `style.css`, `vaporwave.css` y `script.js`.
 
 ## Archivos
 
-- `index.html`: secuencia de entrada de tres fases inspirada en el boceto, aviso de acceso 18+, ventanas HUD, módulo de voz opcional, directorio del sistema, ilustraciones, procesos WIP, asociaciones, encargos, conexiones y preferencias de privacidad.
-- `style.css`: sistema visual cyberpunk negro/naranja/rojo/cian, capas CRT, barridos, marcos de archivo, tipografía editorial, ventanas flotantes, interferencias por niveles, adaptación móvil, estados de foco y movimiento reducido.
-- `script.js`: entrada con clic o tecla, búsqueda y filtros locales, visor accesible, autorización 18+ revocable durante la sesión, privacidad, estimador, traza de visita, audio opcional, movimiento voluntario, voz sintetizada al pulsar y una ruta secreta desde el símbolo 文 hacia una obra aleatoria.
+- `index.html`: secuencia de entrada, galería SFW, puerta separada para obras adultas, módulo de voz, directorio, encargos, conexiones y preferencias de privacidad.
+- `style.css` y `vaporwave.css`: exterior cyberpunk negro/rojo/cian y transición hacia un interior vaporwave de papel cálido, magenta, lavanda, cian y ventanas retro; incluyen interacción, adaptación móvil y movimiento reducido.
+- `script.js`: entrada animada a petición, búsqueda SFW, visor, galería adulta con declaración revocable por sesión, privacidad, estimador, audio opcional, movimiento voluntario y voz sintetizada al pulsar.
 - `legal.html`: privacidad, cookies, términos del sitio y términos de comisiones con campos pendientes visibles.
 - `arts/`: ilustraciones y audio originales. Las vistas previas optimizadas están en `arts/thumbs/`; el visor conserva los archivos completos.
 
 ## Antes de publicar
 
-Completa todos los campos `[DATO PENDIENTE...]` en `legal.html`. Confirma moneda, configuración de alojamiento, contacto y domicilio para privacidad/ARCO, y las condiciones faltantes de comisiones. Revisa que las obras y atribuciones de clientes puedan mostrarse públicamente. La puerta 18+ es una declaración, no verifica la edad. El estimador no crea encargos ni acepta pagos.
+Completa todos los campos `[DATO PENDIENTE...]` en `legal.html`. Confirma moneda, configuración de alojamiento, contacto y domicilio para privacidad/ARCO, y las condiciones faltantes de comisiones. Revisa qué obras y atribuciones de clientes pueden mostrarse públicamente. La puerta adulta es una declaración de interfaz, no verifica la edad ni protege archivos servidos públicamente por GitHub Pages. El estimador no crea encargos ni acepta pagos.
 
 ## Privacidad y funcionamiento
 
-- La declaración de edad se guarda en `sessionStorage` durante la sesión actual.
-- La declaración puede revisarse desde Documentos del sistema y revocarse para volver a bloquear el archivo durante esa sesión.
+- La declaración de acceso adulto se guarda en `sessionStorage` durante la sesión actual.
+- Puede revisarse o revocarse desde el control al final de la página; la galería SFW permanece abierta.
+- GitHub Pages es estático: una declaración de edad es un control de interfaz y no restringe los enlaces directos a imágenes.
 - La elección esencial de privacidad se guarda en `localStorage`.
 - Las preferencias opcionales pueden recordar el filtro del archivo y el nivel de audio; búsqueda y recorrido no se envían a un servidor.
 - Analítica y Marketing figuran como categorías inactivas; el sitio no carga proveedores de esas categorías.
@@ -35,4 +36,4 @@ Completa todos los campos `[DATO PENDIENTE...]` en `legal.html`. Confirma moneda
 
 ## Archivo
 
-Se conservaron los recursos reales del sitio. El banco contiene 12 registros, incluidos dos ejemplos de comisión y dos imágenes etiquetadas como WIP. El mapa conecta registros solo por sus categorías existentes. El Archivo de pensamientos permanece vacío hasta que el artista comparta contenido para esa sección.
+Se conservaron los recursos reales del sitio. La galería SFW muestra seis registros. La bóveda adulta reúne cuatro obras sin duplicar las dos piezas de comisión. Los WIP se muestran donde corresponde su contenido. El mapa conecta registros solo por sus categorías existentes.
