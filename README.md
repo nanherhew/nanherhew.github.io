@@ -1,6 +1,6 @@
 # Nanher Hew — The contained consciousness
 
-Sitio estático para GitHub Pages. La puerta cyberpunk inicial abre paso a un interior vaporwave con una galería pública SFW, procesos, asociaciones, encargos y documentos. La galería adulta se mantiene cerrada hasta una declaración separada de 18+.
+Sitio estático para GitHub Pages. La puerta cyberpunk abre una galería SFW. Al cruzarla, el portfolio cambia a un ambiente vaporwave oscuro con tipografía pixel, ciudad nocturna, sol de neón y ventanas CRT. El acceso NSFW vive en un área aparte detrás de una declaración 18+ por sesión.
 
 ## Publicar
 
@@ -11,10 +11,12 @@ El sitio usa `favicon.svg` en la raíz. Conserva ese archivo junto con `index.ht
 ## Archivos
 
 - `index.html`: secuencia de entrada, galería SFW, puerta separada para obras adultas, módulo de voz, directorio, encargos, conexiones y preferencias de privacidad.
-- `style.css` y `vaporwave.css`: exterior cyberpunk negro/rojo/cian y transición hacia un interior vaporwave de papel cálido, magenta, lavanda, cian y ventanas retro; incluyen interacción, adaptación móvil y movimiento reducido.
+- `style.css` y `vaporwave.css`: exterior cyberpunk negro/rojo/cian y un rediseño interior de vaporwave oscuro con titulares pixel, retículas, scanlines, foto de ciudad nocturna y ventanas CRT. La paleta usa violeta, magenta, cian, verde, azul y naranja.
 - `script.js`: entrada animada a petición, búsqueda SFW, visor, galería adulta con declaración revocable por sesión, privacidad, estimador, audio opcional, movimiento voluntario y voz sintetizada al pulsar.
 - `legal.html`: privacidad, cookies, términos del sitio y términos de comisiones con campos pendientes visibles.
 - `arts/`: ilustraciones y audio originales. Las vistas previas optimizadas están en `arts/thumbs/`; el visor conserva los archivos completos.
+- Tres fotos de ambiente se muestran en “Night Feed”, con crédito visible a sus autores. Están publicadas bajo la licencia gratuita de Unsplash.
+- Los titulares usan Press Start 2P y el texto monoespaciado usa VT323 desde Google Fonts.
 
 ## Antes de publicar
 
@@ -36,4 +38,4 @@ Completa todos los campos `[DATO PENDIENTE...]` en `legal.html`. Confirma moneda
 
 ## Archivo
 
-Se conservaron los recursos reales del sitio. La galería SFW muestra seis registros. La bóveda adulta reúne cuatro obras sin duplicar las dos piezas de comisión. Los WIP se muestran donde corresponde su contenido. El mapa conecta registros solo por sus categorías existentes.
+Se conservaron los recursos reales del sitio. La galería SFW muestra seis registros. La bóveda adulta reúne cuatro obras y conserva los ejemplos de comisión allí para evitar duplicarlos en la parte pública. Los WIP se muestran donde corresponde su contenido. El mapa conecta registros solo por sus categorías existentes.
