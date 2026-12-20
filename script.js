@@ -868,6 +868,7 @@
     const routeNames = {
       top:'CORE / IDENTITY RECORD',
       'memory-bank':'MEMORY BANK',
+      'signal-deck':'NIGHT FEED / 03 FRAMES',
       'identity-record':'CORE / IDENTITY RECORD',
       'adult-archive':'ADULT VAULT / SESSION DECLARATION',
       'active-processes':'ACTIVE PROCESSES / ARCHIVED WIP',
