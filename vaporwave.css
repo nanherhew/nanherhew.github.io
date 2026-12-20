@@ -465,6 +465,7 @@ body.system-entering .system-transition { display:grid; }
 }
 @media (min-width:721px) and (max-width:820px) {
   body.vaporwave-interior .intro {
+    height:auto;
     grid-template-columns:minmax(0,1fr);
     gap:24px;
     padding:26px 28px 58px;
