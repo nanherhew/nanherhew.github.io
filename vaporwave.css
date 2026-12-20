@@ -463,6 +463,29 @@ body.system-entering .system-transition { display:grid; }
   body.vaporwave-interior .intro__copy h1 { font-size:clamp(38px,6vw,58px); }
   body.vaporwave-interior .intro__archive-window { width:185px; }
 }
+@media (min-width:721px) and (max-width:820px) {
+  body.vaporwave-interior .intro {
+    grid-template-columns:minmax(0,1fr);
+    gap:24px;
+    padding:26px 28px 58px;
+  }
+  body.vaporwave-interior .intro__art {
+    grid-column:1;
+    width:min(100%,640px);
+    height:min(66svh,560px);
+    min-height:360px;
+    margin-inline:auto;
+  }
+  body.vaporwave-interior .intro__copy {
+    grid-column:1;
+    width:min(100%,640px);
+    justify-self:center;
+    padding:10px 6px 0;
+  }
+  body.vaporwave-interior .intro__copy h1 { font-size:clamp(44px,8vw,68px); }
+  body.vaporwave-interior .intro__dek { max-width:40ch; }
+  body.vaporwave-interior .intro__archive-window { width:180px; }
+}
 @media (max-width:720px) {
   body.vaporwave-interior .site-nav { display:none; }
   body.vaporwave-interior .site-header { min-height:58px; }
