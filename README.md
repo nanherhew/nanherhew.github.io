@@ -1,32 +1,34 @@
 # Nanher Hew — Mental Archive
 
-Sitio estático de portafolio con una entrada animada al archivo mental. El interior combina ciudad nocturna, tipografía pixel y display, señales CRT de página y una paleta neón variada. La galería adulta queda detrás de una declaración 18+ por sesión.
+Sitio estático de portafolio con entrada animada, monitor y galería. El estilo mezcla noche azul marino, negros y zonas de rojo neón, con destellos verdes y contornos magenta. El menú sigue el orden de las secciones. La galería adulta requiere una declaración 18+ por sesión.
 
 ## Publicación
 
-El rediseño está preparado en la rama \`design/vaporwave-archive\`. Para publicar los cambios, integra esa rama con la fuente que use GitHub Pages.
+El rediseño vive en la rama design/vaporwave-archive. Para publicarlo, integra la rama con la fuente que use GitHub Pages.
 
-Conserva los archivos de la raíz, \`archive.css\`, \`assets/night-header.svg\`, \`favicon.svg\` y las carpetas \`arts/\` y \`arts/thumbs/\`.
+Conserva index.html, archive.css, script.js, legal.html, favicon.png y las carpetas arts/ y arts/thumbs/.
 
 ## Archivos principales
 
-- \`index.html\`: entrada, navegación superior, monitor, galerías, comisiones, contactos e información.
-- \`archive.css\`: lenguaje visual, tipografía, animaciones de interfaz y adaptación móvil.
-- \`script.js\`: entrada, filtros, visor, audio sintetizado y carga automática de ilustraciones.
-- \`assets/night-header.svg\`: cabecera panorámica original en pixel art.
-- \`favicon.svg\`: icono neón del archivo.
-- \`legal.html\`: privacidad, almacenamiento y condiciones.
+- index.html: entrada, navegación, monitor, galerías, comisiones, contactos e información.
+- archive.css: tipografías, degradados alternados, animaciones de neón y adaptación móvil.
+- script.js: entrada, filtros, visor, música y carga automática de ilustraciones.
+- arts/ambient.mp3: música ambiental que ya estaba en el portafolio; se inicia solo al pulsar el control.
+- favicon.png: icono de kanji sobre fondo rojo que ya estaba en el repositorio.
+- legal.html: privacidad, almacenamiento y condiciones.
 
 ## Añadir ilustraciones
 
-Pon imágenes \`jpg\`, \`jpeg\`, \`png\`, \`webp\`, \`gif\` o \`avif\` dentro de \`arts/\`. La galería consulta la carpeta del repositorio y las incluye automáticamente; no hace falta editar la lista de obras. Si existen varias versiones como \`01.jpg\` y \`01 (8).jpg\`, agrupa esos nombres y elige la que tenga mayor tamaño. La carpeta \`arts/thumbs/\` puede contener miniaturas con el mismo nombre base; si falta una miniatura, la página carga la imagen original.
+Pon imágenes jpg, jpeg, png, webp, gif o avif dentro de arts/. La galería consulta la carpeta y las incluye sin editar la lista de obras. Si hay varias versiones con el mismo nombre base, como 01.jpg y 01 (8).jpg, usa la de mayor tamaño. Las miniaturas opcionales van en arts/thumbs/ con el mismo nombre base.
 
-Las imágenes nuevas se muestran en la galería pública por defecto. Para colocar una obra adulta en la galería cerrada, empieza su nombre con \`adult-\` o \`nsfw-\`, por ejemplo \`nsfw-night-study.jpg\`. La puerta de edad solo controla la interfaz; el alojamiento estático no protege las direcciones directas de archivos públicos.
+Las imágenes nuevas se muestran en la galería pública por defecto. Para una obra adulta, inicia el nombre con adult- o nsfw-, por ejemplo nsfw-night-study.jpg. La puerta 18+ controla la interfaz; el alojamiento estático no protege las direcciones directas de archivos públicos.
 
-Los archivos \`hero.*\` y \`age-banner.*\` no se incluyen como obras. El personaje del hero sigue usando \`arts/hero.PNG\`.
+El personaje del hero sigue usando arts/hero.PNG. Los archivos hero y age-banner no se cargan como piezas de galería.
 
-## Audio y datos
+## Cabecera panorámica
 
-El sonido ambiental se genera con Web Audio en el navegador y empieza solo al activar el control. No se añadió una pista externa. No se usan formularios, pagos, analítica ni píxeles publicitarios. La entrada al sitio y la declaración 18+ se guardan en \`sessionStorage\`.
+La franja de ciudad usa una ilustración pixel art de ansimuz, publicada como CC0 en el paquete Synth Cities y acreditada en la página. La artista indica que no se usó IA generativa. Fuente: https://ansimuz.itch.io/cyberpunk-street-environment/devlog/784831/city-skyline
 
-La página legal identifica al artista por su nombre público y no publica domicilio personal. El propio aviso explica que esa omisión puede dejarlo incompleto conforme a los requisitos legales mexicanos; no se presenta como garantía de cumplimiento.
+## Datos
+
+No hay formularios, pagos, analítica ni píxeles publicitarios. El acceso inicial y la declaración 18+ se guardan en sessionStorage. La página legal identifica al artista con su nombre público y explica que omitir un domicilio puede dejar el aviso incompleto según requisitos mexicanos.
