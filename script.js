@@ -3,6 +3,12 @@
 
   const $ = (id) => document.getElementById(id);
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function sessionGet(key) {
+    try { return window.sessionStorage.getItem(key); } catch { return null; }
+  }
+  function sessionSet(key, value) {
+    try { window.sessionStorage.setItem(key, value); return true; } catch { return false; }
+  }
   const state = {
     works: [],
     filter: "all",
@@ -52,11 +58,6 @@
     return { adult, category, id };
   }
 
-  function fallbackFiles() {
-    return ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "08.jpg", "wip01.jpg", "wip02.jpg"]
-      .map((name) => ({ name, size: 0, type: "file" }));
-  }
-
   async function discoverWorks() {
     const commit = location.pathname.match(/^\/[^/]+\/[^/]+\/([a-f0-9]{40})\//i);
     const ref = commit ? commit[1] : "main";
@@ -76,7 +77,7 @@
       }
       return [...byBase.values()];
     } catch {
-      return fallbackFiles();
+      return [];
     }
   }
 
@@ -198,7 +199,7 @@
 
   function setupAgeGate() {
     const dialog = $("ageGate");
-    state.ageAccepted = sessionStorage.getItem("nh-adult-age-declared-v3") === "yes";
+    state.ageAccepted = sessionGet("nh-adult-age-declared-v3") === "yes";
     $("openAdultGate").addEventListener("click", () => {
       if (state.ageAccepted) {
         if ($("adultGallery").hidden) renderAdultGallery();
@@ -216,7 +217,7 @@
     dialog.addEventListener("cancel", (event) => { event.preventDefault(); close(); });
     $("ageEnter").addEventListener("click", () => {
       state.ageAccepted = true;
-      sessionStorage.setItem("nh-adult-age-declared-v3", "yes");
+      sessionSet("nh-adult-age-declared-v3", "yes");
       close();
       renderAdultGallery();
       window.setTimeout(() => $("adultGallery").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" }), 80);
@@ -267,7 +268,7 @@
   function setupAccessSequence() {
     const gate = $("accessSequence");
     const transition = $("systemTransition");
-    const entered = sessionStorage.getItem("nh-archive-entered-v3") === "yes";
+    const entered = sessionGet("nh-archive-entered-v3") === "yes";
     if (entered) {
       gate.hidden = true;
       document.body.classList.remove("state-locked");
@@ -288,7 +289,7 @@
     });
     $("beginClearance").addEventListener("click", () => {
       gate.dataset.stage = "departing";
-      sessionStorage.setItem("nh-archive-entered-v3", "yes");
+      sessionSet("nh-archive-entered-v3", "yes");
       transition.classList.add("is-active");
       const reveal = () => {
         gate.hidden = true;
