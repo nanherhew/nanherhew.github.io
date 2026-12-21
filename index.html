@@ -22,27 +22,35 @@
   <a class="skip-link" href="#main">Skip to archive</a>
 
   <section class="access-sequence" id="accessSequence" data-stage="wake" aria-labelledby="accessTitle">
-    <div class="access-sequence__grid" aria-hidden="true"></div>
-    <div class="access-sequence__scan" aria-hidden="true"></div>
-    <div class="access-sequence__top"><span>NH // MEMORY BUS</span><span>PORT 84.7 / <b>LISTENING</b></span></div>
-    <div class="access-terminal" aria-live="polite">
-      <p class="access-terminal__prompt">&gt; SIGNAL DETECTED <i>████████░░</i></p>
-      <p class="access-terminal__prompt">&gt; USER: <strong>NANHER HEW</strong></p>
-      <p class="access-terminal__prompt">&gt; CORE MEMORY: <strong>UNSEALED</strong></p>
+    <div class="access-sequence__grain" aria-hidden="true"></div>
+    <div class="access-card" id="accessCard">
+      <div class="access-wake" id="accessWake">
+        <span class="access-logo" aria-hidden="true"><img src="./favicon.png" alt=""></span>
+        <h1 id="accessTitle">NANHER HEW</h1>
+        <button id="beginAccess" class="access-any-key" type="button" aria-label="Press any key or tap to begin">
+          <span>PRESS ANY KEY</span><i aria-hidden="true">_</i>
+        </button>
+      </div>
+      <div id="accessOpening" class="access-opening" aria-live="polite" hidden>
+        <div class="access-opening__head">
+          <span class="access-logo access-logo--small" aria-hidden="true"><img src="./favicon.png" alt=""></span>
+          <span class="access-load-title">OPENING GATE: <b id="accessPercent">00%</b></span>
+        </div>
+        <div class="access-progress" role="progressbar" aria-label="Archive loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="accessProgressFill"></i></div>
+        <p class="access-whisper" id="accessWhisper" aria-live="polite"></p>
+      </div>
+      <div id="accessGranted" class="access-granted" aria-live="polite" hidden>
+        <span class="access-granted__mark" aria-hidden="true"><img src="./favicon.png" alt=""></span>
+        <strong>MIND ACCESS GRANTED</strong>
+      </div>
+      <div id="accessAuthorize" class="access-authorize" hidden>
+        <div class="access-authorize__head"><span>NH / PORTFOLIO ACCESS</span><span>01</span></div>
+        <h2>AUTHORIZE ENTRY</h2>
+        <p>Continue to the portfolio and character archive of Nanher Hew.</p>
+        <button id="authorizeAccess" class="access-authorize__enter" type="button">AUTHORIZE ENTRY <span aria-hidden="true">↗</span></button>
+        <a class="access-authorize__leave" href="https://github.com/nanherhew" rel="noopener noreferrer">DECLINE / LEAVE</a>
+      </div>
     </div>
-    <div class="access-sun" aria-hidden="true"><span></span></div>
-    <div class="access-city" aria-hidden="true">
-      <i style="--x:0%;--w:8%;--h:35%;--c:#171735"></i><i style="--x:7%;--w:7%;--h:54%;--c:#11142e"></i><i style="--x:13%;--w:9%;--h:43%;--c:#25204c"></i><i style="--x:21%;--w:8%;--h:67%;--c:#171735"></i><i style="--x:28%;--w:8%;--h:47%;--c:#30204b"></i><i style="--x:35%;--w:9%;--h:72%;--c:#101b32"></i><i style="--x:43%;--w:7%;--h:55%;--c:#202047"></i><i style="--x:49%;--w:9%;--h:63%;--c:#171735"></i><i style="--x:57%;--w:7%;--h:42%;--c:#2a1d4c"></i><i style="--x:63%;--w:10%;--h:75%;--c:#171735"></i><i style="--x:72%;--w:8%;--h:49%;--c:#1b1b3b"></i><i style="--x:79%;--w:7%;--h:62%;--c:#261944"></i><i style="--x:85%;--w:9%;--h:39%;--c:#131a34"></i><i style="--x:93%;--w:8%;--h:57%;--c:#262044"></i>
-    </div>
-    <div class="access-sequence__content">
-      <p class="eyebrow"><span class="live-dot"></span> NIGHT CITY / MEMORY GATE</p>
-      <h1 id="accessTitle"><span>CORE 84</span><br><em>SYSTEM</em><br><strong>WAKE</strong><b>_</b></h1>
-      <p class="access-sequence__sub">Signal found. Checking the link.</p>
-      <button id="beginAccess" class="access-button" type="button"><span class="access-button__index">01</span><span>Initialize the system</span><b aria-hidden="true">↗</b></button>
-      <div id="accessOpening" class="access-stage-copy" aria-live="polite" hidden><span class="loader-bars" aria-hidden="true"></span><strong>IDENTITY / HANDSHAKE</strong><span>Locking onto the signal...</span></div>
-      <div id="accessGranted" class="access-stage-copy access-stage-copy--ready" aria-live="polite" hidden><span class="ready-icon" aria-hidden="true">✳</span><strong>CORE MEMORY FOUND</strong><span>Opening the archive...</span></div>
-    </div>
-    <div class="access-sequence__foot"><span>HEARTBEAT: <b>84 BPM</b></span><span>NO SIGNAL IS EVER LOST</span><span>NH-01 / 1984—∞</span></div>
   </section>
 
   <div class="system-transition" id="systemTransition" aria-hidden="true"><div class="system-transition__flash"></div><div class="system-transition__horizon"></div><span>CORE ACCESS GRANTED</span></div>
@@ -68,6 +76,7 @@
     <p class="monitor-note"><span>NOTE / 03</span>“The activity is falling. It may go dark at any moment.”</p>
     <label class="monitor-volume" for="musicVolume"><span>OUTPUT</span><input id="musicVolume" type="range" min="0" max="100" value="18"><output id="musicVolumeValue" for="musicVolume">18%</output></label>
     <button id="motionToggle" class="monitor-fx" type="button" aria-pressed="true"><span>SCREEN EFFECTS</span><b id="motionLabel">ON</b></button>
+    <button id="horizontalScrollToggle" class="monitor-fx" type="button" aria-pressed="false"><span>HORIZONTAL SCROLL</span><b id="horizontalScrollLabel">OFF</b></button>
   </aside>
 
   <main id="main">

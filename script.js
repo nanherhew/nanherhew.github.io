@@ -275,58 +275,86 @@
   function setupAccessSequence() {
     const gate = $("accessSequence");
     const transition = $("systemTransition");
-    const entered = sessionGet("nh-archive-entered-v3") === "yes";
-    if (entered) {
-      gate.hidden = true;
-      document.body.classList.remove("state-locked");
-      document.body.classList.add("archive-awake");
-      window.setTimeout(() => document.body.classList.remove("archive-awake"), 1000);
-      return;
-    }
+    const phrases = [
+      "YOUR THOUGHTS ARRIVED BEFORE YOU DID.",
+      "THE SIGNAL KNOWS WHICH MEMORY YOU WILL KEEP.",
+      "DON'T TRUST A THOUGHT THAT SAYS IT'S YOURS.",
+      "STAY STILL. THE ARCHIVE IS LEARNING YOUR SHAPE.",
+      "THE EXIT WAS ONLY AN IDEA.",
+      "YOU NEVER SAW THIS MESSAGE."
+    ];
+    const lastPhrase = sessionGet("nh-control-phrase-v1");
+    const choices = phrases.filter((phrase) => phrase !== lastPhrase);
+    const phrase = choices[Math.floor(Math.random() * choices.length)] || phrases[0];
+    sessionSet("nh-control-phrase-v1", phrase);
+    $("accessWhisper").textContent = phrase;
 
     const playEntrySound = (audio, volume) => {
-      audio.volume = volume;
       audio.currentTime = 0;
+      audio.volume = volume;
       const playback = audio.play();
       if (playback && typeof playback.catch === "function") playback.catch(() => {});
     };
-    const reduced = reducedMotion;
-    const timing = reduced
-      ? { handshake: 80, decode: 140, hold: 180, reveal: 120, transitionEnd: 260 }
-      : { handshake: 1500, decode: 1300, hold: 800, reveal: 650, transitionEnd: 1400 };
 
-    $("beginAccess").addEventListener("click", () => {
+    let loadTimer = 0;
+    let authTimer = 0;
+    const startLoading = () => {
       if (gate.dataset.stage !== "wake") return;
-      gate.dataset.stage = "handshake";
-      $("beginAccess").hidden = true;
+      gate.dataset.stage = "loading";
+      $("accessWake").hidden = true;
       $("accessOpening").hidden = false;
+      $("accessProgressFill").style.transform = "scaleX(0)";
+      $("accessPercent").textContent = "00%";
+      $("accessOpening").querySelector('[role="progressbar"]').setAttribute("aria-valuenow", "0");
       playEntrySound($("entryTerminal"), 0.5);
+
+      const startedAt = performance.now();
+      const progress = $("accessOpening").querySelector('[role="progressbar"]');
+      let lastAnnouncedProgress = -5;
+      loadTimer = window.setInterval(() => {
+        const amount = Math.min(100, Math.floor(((performance.now() - startedAt) / 5000) * 100));
+        $("accessProgressFill").style.transform = "scaleX(" + amount / 100 + ")";
+        $("accessPercent").textContent = String(amount).padStart(2, "0") + "%";
+        if (amount >= lastAnnouncedProgress + 5 || amount === 100) {
+          progress.setAttribute("aria-valuenow", String(amount));
+          lastAnnouncedProgress = amount;
+        }
+        if (amount >= 100) {
+          window.clearInterval(loadTimer);
+          gate.dataset.stage = "granted";
+          $("accessOpening").hidden = true;
+          $("accessGranted").hidden = false;
+          authTimer = window.setTimeout(() => {
+            $("accessGranted").hidden = true;
+            $("accessAuthorize").hidden = false;
+            gate.dataset.stage = "authorization";
+            $("authorizeAccess").focus({ preventScroll: true });
+          }, reducedMotion ? 180 : 760);
+        }
+      }, 50);
+    };
+
+    $("beginAccess").addEventListener("click", startLoading);
+    document.addEventListener("keydown", (event) => {
+      if (gate.dataset.stage !== "wake") return;
+      event.preventDefault();
+      startLoading();
+    });
+
+    $("authorizeAccess").addEventListener("click", () => {
+      if (gate.dataset.stage !== "authorization") return;
+      window.clearTimeout(authTimer);
+      gate.dataset.stage = "departing";
+      playEntrySound($("entryPortal"), 0.68);
+      transition.classList.add("is-active");
+      const timing = reducedMotion ? { reveal: 80, end: 220 } : { reveal: 650, end: 1400 };
       window.setTimeout(() => {
-        if (gate.hidden) return;
-        gate.dataset.stage = "opening";
-        $("accessOpening").querySelector("strong").textContent = "CORE / SIGNAL DECODE";
-        $("accessOpening").querySelector("span:last-child").textContent = "Mapping the inner space...";
-      }, timing.handshake);
-      window.setTimeout(() => {
-        if (gate.hidden) return;
-        $("accessOpening").hidden = true;
-        $("accessGranted").hidden = false;
-        gate.dataset.stage = "ready";
-      }, timing.handshake + timing.decode);
-      window.setTimeout(() => {
-        if (gate.hidden) return;
-        gate.dataset.stage = "departing";
-        playEntrySound($("entryPortal"), 0.68);
-        sessionSet("nh-archive-entered-v3", "yes");
-        transition.classList.add("is-active");
-        window.setTimeout(() => {
-          gate.hidden = true;
-          document.body.classList.remove("state-locked");
-          document.body.classList.add("archive-awake");
-          window.setTimeout(() => document.body.classList.remove("archive-awake"), 1100);
-        }, timing.reveal);
-        window.setTimeout(() => transition.classList.remove("is-active"), timing.transitionEnd);
-      }, timing.handshake + timing.decode + timing.hold);
+        gate.hidden = true;
+        document.body.classList.remove("state-locked");
+        document.body.classList.add("archive-awake");
+        window.setTimeout(() => document.body.classList.remove("archive-awake"), 1100);
+      }, timing.reveal);
+      window.setTimeout(() => transition.classList.remove("is-active"), timing.end);
     });
   }
 
@@ -430,6 +458,83 @@
     });
   }
 
+  function setupHorizontalScroll() {
+    const toggle = $("horizontalScrollToggle");
+    const label = $("horizontalScrollLabel");
+    const main = $("main");
+    const footer = document.querySelector("body > .site-footer:not(.legal-footer)");
+    const footerAnchor = $("ageGate") || document.querySelector(".screen-overlay");
+    let enabled = false;
+
+    const panels = () => [...main.children].filter((node) => node.tagName === "SECTION" || node.classList.contains("site-footer"));
+    const setPressed = (value) => {
+      toggle.setAttribute("aria-pressed", String(value));
+      label.textContent = value ? "ON" : "OFF";
+    };
+    const closestVerticalSection = () => {
+      const items = panels();
+      let bestIndex = 0;
+      let bestDistance = Infinity;
+      items.forEach((item, index) => {
+        const rect = item.getBoundingClientRect();
+        const distance = Math.abs((rect.top + rect.bottom) / 2 - window.innerHeight / 2);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          bestIndex = index;
+        }
+      });
+      return bestIndex;
+    };
+    const enable = () => {
+      const items = panels();
+      if (!items.length) return;
+      const index = closestVerticalSection();
+      enabled = true;
+      if (footer && footer.parentElement !== main) main.appendChild(footer);
+      document.body.classList.add("horizontal-mode");
+      window.scrollTo(0, 0);
+      setPressed(true);
+      window.requestAnimationFrame(() => {
+        main.scrollLeft = index * main.clientWidth;
+      });
+    };
+    const disable = () => {
+      const items = panels();
+      const index = Math.max(0, Math.min(items.length - 1, Math.round(main.scrollLeft / Math.max(1, main.clientWidth))));
+      const current = items[index];
+      const innerScroll = current ? current.scrollTop : 0;
+      enabled = false;
+      if (footer && footer.parentElement === main) {
+        footer.parentElement.removeChild(footer);
+        document.body.insertBefore(footer, footerAnchor);
+      }
+      document.body.classList.remove("horizontal-mode");
+      main.scrollLeft = 0;
+      setPressed(false);
+      window.requestAnimationFrame(() => {
+        if (current) window.scrollTo({ top: current.getBoundingClientRect().top + window.scrollY + innerScroll, behavior: reducedMotion ? "auto" : "smooth" });
+      });
+    };
+
+    toggle.addEventListener("click", () => {
+      if (enabled) disable();
+      else enable();
+    });
+
+    main.addEventListener("wheel", (event) => {
+      if (!enabled || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+      const panel = event.target instanceof Element ? event.target.closest("main > section, main > footer") : null;
+      if (panel && panel.scrollHeight > panel.clientHeight + 1) {
+        const canScrollDown = event.deltaY > 0 && panel.scrollTop + panel.clientHeight < panel.scrollHeight - 1;
+        const canScrollUp = event.deltaY < 0 && panel.scrollTop > 1;
+        if (canScrollDown || canScrollUp) return;
+      }
+      event.preventDefault();
+      const delta = event.deltaMode === 1 ? event.deltaY * 28 : event.deltaMode === 2 ? event.deltaY * main.clientWidth : event.deltaY;
+      main.scrollLeft += delta;
+    }, { passive: false });
+  }
+
   function setupAboutThoughts() {
     const notes = [
       "The detail I nearly remove is often the one that makes the character.",
@@ -479,6 +584,7 @@
     setupAgeGate();
     setupLightbox();
     setupMonitor();
+    setupHorizontalScroll();
     setupAudioAndEffects();
     setupRevealsAndNav();
     setupParallax();

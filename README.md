@@ -1,6 +1,6 @@
 # Nanher Hew — Mental Archive
 
-Sitio estático de portafolio con entrada cyberpunk, archivo mental de estética vaporwave espacial, parallax, monitor y galería. La puerta inicial dura cerca de cinco segundos y combina una secuencia de arranque con dos efectos CC0 locales. La galería adulta requiere una declaración 18+ por sesión.
+Sitio estático de portafolio con entrada cyberpunk, archivo mental de estética vaporwave espacial, parallax, monitor y galería. La entrada replica el panel negro y rojo del concepto: “PRESS ANY KEY”, cinco segundos de carga con una frase de control mental distinta y autorización para entrar al portafolio. Dos efectos CC0 locales acompañan el inicio y la autorización. La galería adulta requiere una declaración 18+ por sesión.
 
 ## Publicación
 
@@ -12,7 +12,7 @@ Conserva index.html, archive.css, script.js, legal.html, favicon.png y las carpe
 
 - index.html: entrada, navegación, monitor, galerías, comisiones, contactos e información.
 - archive.css: tipografías, degradados alternados, animaciones de neón y adaptación móvil.
-- script.js: entrada de cinco segundos, parallax con el puntero, notas de identidad que se pueden cambiar, filtros, visor, música y carga automática de ilustraciones.
+- script.js: entrada de cinco segundos, scroll horizontal opcional, parallax con el puntero, notas de identidad que se pueden cambiar, filtros, visor, música y carga automática de ilustraciones.
 - arts/sfx/: tono de terminal y activación de portal CC0 usados por la entrada.
 - arts/ambient.mp3: música ambiental que ya estaba en el portafolio; se inicia solo al pulsar el control.
 - favicon.png: icono de kanji sobre fondo rojo que ya estaba en el repositorio.
@@ -36,4 +36,4 @@ La franja de ciudad usa una ilustración pixel art de ansimuz, publicada como CC
 
 ## Datos
 
-No hay formularios, pagos, analítica ni píxeles publicitarios. El acceso inicial y la declaración 18+ se guardan en sessionStorage. La página legal identifica al artista con su nombre público y explica que omitir un domicilio puede dejar el aviso incompleto según requisitos mexicanos.
+No hay formularios, pagos, analítica ni píxeles publicitarios. El recordatorio de frase y la declaración 18+ se guardan en sessionStorage; la entrada se repite en cada carga. La página legal identifica al artista con su nombre público y explica que omitir un domicilio puede dejar el aviso incompleto según requisitos mexicanos.
