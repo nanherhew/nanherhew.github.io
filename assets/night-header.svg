@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" role="img" aria-labelledby="t d">
+<title id="t">After the last train</title><desc id="d">A neon pixel city at night under an orange and magenta sunset, with a violet grid.</desc>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#171038"/><stop offset=".55" stop-color="#4d1b72"/><stop offset="1" stop-color="#e5279d"/></linearGradient>
+  <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe65c"/><stop offset=".55" stop-color="#ff9b42"/><stop offset="1" stop-color="#ff37bc"/></linearGradient>
+  <linearGradient id="road" x2="0" y2="1"><stop stop-color="#31205e" stop-opacity=".05"/><stop offset="1" stop-color="#090816"/></linearGradient>
+  <pattern id="stars" width="88" height="54" patternUnits="userSpaceOnUse"><path d="M12 8h3v3h-3zm57 18h2v2h-2zM35 43h2v2h-2z" fill="#e7fdff" opacity=".7"/></pattern>
+</defs>
+<rect width="1440" height="360" fill="url(#sky)"/><rect width="1440" height="225" fill="url(#stars)"/>
+<circle cx="1010" cy="164" r="122" fill="#ff48bd" opacity=".35"/><circle cx="1010" cy="157" r="112" fill="url(#sun)"/>
+<path d="M898 144h224v8H898zm-5 25h234v7H893zm12 23h211v7H905zm13 24h188v7H918z" fill="#25134d" opacity=".92"/>
+<path d="M0 250h60v-94h52v94h24v-132h63v132h20v-79h65v79h31v-112h70v112h22v-147h81v147h32v-93h50v93h29v-128h72v128h22v-164h79v164h27v-105h69v105h28v-140h89v140h24v-91h50v91h37v-121h75v121h22v-159h65v159h26v-95h62v95h25v-127h56v127h34v-94h61v94h40v-150h70v150H0z" fill="#101126"/>
+<path d="M0 261h74v-90h30v90h45v-122h43v122h48v-68h47v68h44v-102h53v102h39v-133h62v133h52v-80h41v80h43v-116h52v116h47v-145h58v145h38v-92h55v92h48v-130h67v130h39v-74h46v74h42v-103h53v103h41v-131h49v131h49v-78h42v78h49v-115h56v115h48v-88h46v88H0z" fill="#171933"/>
+<path d="M27 178h9v9h-9zm48 45h8v10h-8zm122-50h9v13h-9zm59 42h10v8h-10zm112-28h8v9h-8zm97-42h10v11h-10zm76 52h10v8h-10zm85-21h9v10h-9zm112-40h8v13h-8zm62 62h10v9h-10zm100-51h9v12h-9zm53 40h10v8h-10zm94-27h9v9h-9zm83 50h10v9h-10zm83-71h9v12h-9zm67 49h9v10h-9zm99-32h9v10h-9z" fill="#48edff" opacity=".85"/>
+<path d="M0 251h1440v109H0z" fill="url(#road)"/>
+<path d="M0 265h1440M0 281h1440M0 303h1440M0 334h1440" stroke="#ff42c9" stroke-opacity=".74"/>
+<path d="M720 252L420 360m300-108-180 108m180-108-65 108m65-108 55 108m-55-108 180 108m-180-108 300 108m-300-108 425 108" fill="none" stroke="#48edff" stroke-opacity=".64"/>
+<path d="M0 251h1440" stroke="#b7ff51" stroke-opacity=".8" stroke-width="2"/>
+</svg>
