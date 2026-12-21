@@ -335,100 +335,33 @@
   }
 
   function setupAudioAndEffects() {
+    const player = $("ambientMusic");
     const toggle = $("soundToggle");
     const slider = $("musicVolume");
     const label = $("soundLabel");
-    let context = null;
-    let master = null;
-    let timer = null;
-    let noteIndex = 0;
-    let active = false;
-    const notes = [196, 246.94, 293.66, 369.99, 329.63, 246.94, 220, 293.66];
-
-    function setVolume() {
+    player.volume = Number(slider.value) / 100;
+    $("musicVolumeValue").value = slider.value + "%";
+    $("musicVolumeValue").textContent = slider.value + "%";
+    slider.addEventListener("input", () => {
+      player.volume = Number(slider.value) / 100;
       $("musicVolumeValue").value = slider.value + "%";
       $("musicVolumeValue").textContent = slider.value + "%";
-      if (master && context) master.gain.setTargetAtTime(Number(slider.value) / 100 * 0.2, context.currentTime, 0.06);
-    }
-
-    function addPad(frequency, type, level) {
-      const oscillator = context.createOscillator();
-      const envelope = context.createGain();
-      oscillator.type = type;
-      oscillator.frequency.value = frequency;
-      envelope.gain.value = level;
-      oscillator.connect(envelope);
-      envelope.connect(master);
-      oscillator.start();
-    }
-
-    function playNote() {
-      if (!context || !master) return;
-      const oscillator = context.createOscillator();
-      const envelope = context.createGain();
-      const now = context.currentTime;
-      oscillator.type = "triangle";
-      oscillator.frequency.value = notes[noteIndex % notes.length];
-      noteIndex += 1;
-      envelope.gain.setValueAtTime(0.0001, now);
-      envelope.gain.exponentialRampToValueAtTime(0.07, now + 0.16);
-      envelope.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
-      oscillator.connect(envelope);
-      envelope.connect(master);
-      oscillator.start(now);
-      oscillator.stop(now + 2.2);
-    }
-
-    function makeSoundscape() {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return false;
-      context = new AudioContextClass();
-      master = context.createGain();
-      master.gain.value = Number(slider.value) / 100 * 0.2;
-      const filter = context.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.value = 1200;
-      filter.Q.value = 0.35;
-      master.connect(filter);
-      filter.connect(context.destination);
-      addPad(55, "sine", 0.1);
-      addPad(82.41, "triangle", 0.045);
-      addPad(164.81, "sine", 0.022);
-      return true;
-    }
-
-    function startNotes() {
-      playNote();
-      timer = window.setInterval(playNote, 2400);
-    }
-
-    slider.addEventListener("input", setVolume);
-    setVolume();
+    });
     toggle.addEventListener("click", async () => {
-      if (active) {
-        active = false;
-        if (timer) window.clearInterval(timer);
-        timer = null;
-        if (context) await context.suspend();
+      if (player.paused) {
+        try {
+          await player.play();
+          toggle.setAttribute("aria-pressed", "true");
+          label.textContent = "Sound on";
+        } catch {
+          label.textContent = "Unavailable";
+        }
+      } else {
+        player.pause();
         toggle.setAttribute("aria-pressed", "false");
         label.textContent = "Sound off";
-        return;
-      }
-      if (!context && !makeSoundscape()) {
-        label.textContent = "Unavailable";
-        return;
-      }
-      try {
-        await context.resume();
-        active = true;
-        startNotes();
-        toggle.setAttribute("aria-pressed", "true");
-        label.textContent = "Sound on";
-      } catch {
-        label.textContent = "Unavailable";
       }
     });
-
     $("motionToggle").addEventListener("click", () => {
       const activeFx = $("motionToggle").getAttribute("aria-pressed") === "true";
       $("motionToggle").setAttribute("aria-pressed", String(!activeFx));
@@ -453,7 +386,7 @@
         revealObserver.observe(section);
       });
     }
-    const targets = [...document.querySelectorAll("main section[id]")];
+    const targets = [...document.querySelectorAll("main section[id], #association-index")];
     const links = [...document.querySelectorAll(".site-nav a")];
     const navObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
