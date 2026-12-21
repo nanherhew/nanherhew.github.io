@@ -1,6 +1,6 @@
 # Nanher Hew — Mental Archive
 
-Sitio estático de portafolio con entrada animada, monitor y galería. El estilo mezcla noche azul marino, negros y zonas de rojo neón, con destellos verdes y contornos magenta. El menú sigue el orden de las secciones. La galería adulta requiere una declaración 18+ por sesión.
+Sitio estático de portafolio con entrada cyberpunk, archivo mental de estética vaporwave espacial, parallax, monitor y galería. La puerta inicial dura cerca de cinco segundos y combina una secuencia de arranque con dos efectos CC0 locales. La galería adulta requiere una declaración 18+ por sesión.
 
 ## Publicación
 
@@ -12,7 +12,8 @@ Conserva index.html, archive.css, script.js, legal.html, favicon.png y las carpe
 
 - index.html: entrada, navegación, monitor, galerías, comisiones, contactos e información.
 - archive.css: tipografías, degradados alternados, animaciones de neón y adaptación móvil.
-- script.js: entrada, filtros, visor, música y carga automática de ilustraciones.
+- script.js: entrada de cinco segundos, parallax con el puntero, notas de identidad que se pueden cambiar, filtros, visor, música y carga automática de ilustraciones.
+- arts/sfx/: tono de terminal y activación de portal CC0 usados por la entrada.
 - arts/ambient.mp3: música ambiental que ya estaba en el portafolio; se inicia solo al pulsar el control.
 - favicon.png: icono de kanji sobre fondo rojo que ya estaba en el repositorio.
 - legal.html: privacidad, almacenamiento y condiciones.
@@ -24,6 +25,10 @@ Pon imágenes jpg, jpeg, png, webp, gif o avif dentro de arts/. La galería cons
 Las imágenes nuevas se muestran en la galería pública por defecto. Para una obra adulta, inicia el nombre con adult- o nsfw-, por ejemplo nsfw-night-study.jpg. La puerta 18+ controla la interfaz; el alojamiento estático no protege las direcciones directas de archivos públicos.
 
 El personaje del hero sigue usando arts/hero.PNG. Los archivos hero y age-banner no se cargan como piezas de galería.
+
+## Créditos de audio
+
+Los efectos “terminal_01.ogg” y “teleport_01.ogg” proceden de la colección [50 CC0 Sci-Fi SFX](https://github.com/rowink/CC0-Sounds-Web/tree/main/public/sounds/50-cc0-sci-fi-sfx), publicada bajo [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Se sirven desde este repositorio.
 
 ## Cabecera panorámica
 

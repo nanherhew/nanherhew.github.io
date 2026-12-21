@@ -281,31 +281,52 @@
       document.body.classList.remove("state-locked");
       document.body.classList.add("archive-awake");
       window.setTimeout(() => document.body.classList.remove("archive-awake"), 1000);
+      return;
     }
+
+    const playEntrySound = (audio, volume) => {
+      audio.volume = volume;
+      audio.currentTime = 0;
+      const playback = audio.play();
+      if (playback && typeof playback.catch === "function") playback.catch(() => {});
+    };
+    const reduced = reducedMotion;
+    const timing = reduced
+      ? { handshake: 80, decode: 140, hold: 180, reveal: 120, transitionEnd: 260 }
+      : { handshake: 1500, decode: 1300, hold: 800, reveal: 650, transitionEnd: 1400 };
+
     $("beginAccess").addEventListener("click", () => {
       if (gate.dataset.stage !== "wake") return;
       gate.dataset.stage = "handshake";
       $("beginAccess").hidden = true;
       $("accessOpening").hidden = false;
+      playEntrySound($("entryTerminal"), 0.5);
+      window.setTimeout(() => {
+        if (gate.hidden) return;
+        gate.dataset.stage = "opening";
+        $("accessOpening").querySelector("strong").textContent = "CORE / SIGNAL DECODE";
+        $("accessOpening").querySelector("span:last-child").textContent = "Mapping the inner space...";
+      }, timing.handshake);
       window.setTimeout(() => {
         if (gate.hidden) return;
         $("accessOpening").hidden = true;
         $("accessGranted").hidden = false;
         gate.dataset.stage = "ready";
-      }, reducedMotion ? 80 : 1550);
-    });
-    $("beginClearance").addEventListener("click", () => {
-      gate.dataset.stage = "departing";
-      sessionSet("nh-archive-entered-v3", "yes");
-      transition.classList.add("is-active");
-      const reveal = () => {
-        gate.hidden = true;
-        document.body.classList.remove("state-locked");
-        document.body.classList.add("archive-awake");
-        window.setTimeout(() => document.body.classList.remove("archive-awake"), 1100);
-      };
-      window.setTimeout(reveal, reducedMotion ? 50 : 650);
-      window.setTimeout(() => transition.classList.remove("is-active"), reducedMotion ? 200 : 1400);
+      }, timing.handshake + timing.decode);
+      window.setTimeout(() => {
+        if (gate.hidden) return;
+        gate.dataset.stage = "departing";
+        playEntrySound($("entryPortal"), 0.68);
+        sessionSet("nh-archive-entered-v3", "yes");
+        transition.classList.add("is-active");
+        window.setTimeout(() => {
+          gate.hidden = true;
+          document.body.classList.remove("state-locked");
+          document.body.classList.add("archive-awake");
+          window.setTimeout(() => document.body.classList.remove("archive-awake"), 1100);
+        }, timing.reveal);
+        window.setTimeout(() => transition.classList.remove("is-active"), timing.transitionEnd);
+      }, timing.handshake + timing.decode + timing.hold);
     });
   }
 
@@ -370,6 +391,61 @@
     });
   }
 
+  function setupParallax() {
+    const layers = [...document.querySelectorAll("[data-parallax]")];
+    if (reducedMotion || !window.matchMedia("(pointer: fine)").matches || !layers.length) return;
+    let lastPointer = null;
+    let frame = 0;
+    const reset = () => {
+      layers.forEach((layer) => {
+        layer.style.setProperty("--parallax-x", "0px");
+        layer.style.setProperty("--parallax-y", "0px");
+      });
+    };
+    const paint = () => {
+      frame = 0;
+      if (document.body.classList.contains("fx-off") || !lastPointer) {
+        reset();
+        return;
+      }
+      const x = (lastPointer.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+      const y = (lastPointer.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      layers.forEach((layer) => {
+        const depth = Number(layer.dataset.parallax) || 0;
+        layer.style.setProperty("--parallax-x", (-x * depth).toFixed(1) + "px");
+        layer.style.setProperty("--parallax-y", (-y * depth).toFixed(1) + "px");
+      });
+    };
+    window.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
+      lastPointer = event;
+      if (!frame) frame = window.requestAnimationFrame(paint);
+    }, { passive: true });
+    window.addEventListener("pointerleave", () => {
+      lastPointer = null;
+      if (!frame) frame = window.requestAnimationFrame(paint);
+    }, { passive: true });
+    $("motionToggle").addEventListener("click", () => {
+      if (!frame) frame = window.requestAnimationFrame(paint);
+    });
+  }
+
+  function setupAboutThoughts() {
+    const notes = [
+      "The detail I nearly remove is often the one that makes the character.",
+      "I like a drawing best when it leaves one thing unanswered.",
+      "Colour can be loud. A character still needs a pulse."
+    ];
+    const thought = $("aboutThought");
+    const next = $("nextThought");
+    if (!thought || !next) return;
+    let current = 0;
+    next.addEventListener("click", () => {
+      current = (current + 1) % notes.length;
+      thought.textContent = notes[current];
+    });
+  }
+
   function setupRevealsAndNav() {
     if (!("IntersectionObserver" in window)) return;
     if (!reducedMotion) {
@@ -405,6 +481,8 @@
     setupMonitor();
     setupAudioAndEffects();
     setupRevealsAndNav();
+    setupParallax();
+    setupAboutThoughts();
     discoverWorks().then((files) => {
       state.works = mapFiles(files);
       updateGallery();
