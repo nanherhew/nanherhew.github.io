@@ -312,7 +312,7 @@
       const progress = $("accessOpening").querySelector('[role="progressbar"]');
       let lastAnnouncedProgress = -5;
       loadTimer = window.setInterval(() => {
-        const amount = Math.min(100, Math.floor(((performance.now() - startedAt) / 5000) * 100));
+        const amount = Math.min(100, Math.floor(((performance.now() - startedAt) / 3000) * 100));
         $("accessProgressFill").style.transform = "scaleX(" + amount / 100 + ")";
         $("accessPercent").textContent = String(amount).padStart(2, "0") + "%";
         if (amount >= lastAnnouncedProgress + 5 || amount === 100) {
@@ -458,88 +458,6 @@
     });
   }
 
-  function setupHorizontalScroll() {
-    const toggle = $("horizontalScrollToggle");
-    const label = $("horizontalScrollLabel");
-    const main = $("main");
-    const footer = document.querySelector("body > .site-footer:not(.legal-footer)");
-    const footerAnchor = $("ageGate") || document.querySelector(".screen-overlay");
-    let enabled = false;
-
-    const panels = () => [...main.children].filter((node) => node.tagName === "SECTION" || node.classList.contains("site-footer"));
-    const setPressed = (value) => {
-      toggle.setAttribute("aria-pressed", String(value));
-      label.textContent = value ? "ON" : "OFF";
-    };
-    const closestVerticalSection = () => {
-      const items = panels();
-      let bestIndex = 0;
-      let bestDistance = Infinity;
-      items.forEach((item, index) => {
-        const rect = item.getBoundingClientRect();
-        const distance = Math.abs((rect.top + rect.bottom) / 2 - window.innerHeight / 2);
-        if (distance < bestDistance) {
-          bestDistance = distance;
-          bestIndex = index;
-        }
-      });
-      return bestIndex;
-    };
-    const enable = () => {
-      const items = panels();
-      if (!items.length) return;
-      const index = closestVerticalSection();
-      enabled = true;
-      if (footer && footer.parentElement !== main) main.appendChild(footer);
-      document.body.classList.add("horizontal-mode");
-      window.scrollTo(0, 0);
-      setPressed(true);
-      window.requestAnimationFrame(() => {
-        main.scrollLeft = index * main.clientWidth;
-      });
-    };
-    const disable = () => {
-      const items = panels();
-      const index = Math.max(0, Math.min(items.length - 1, Math.round(main.scrollLeft / Math.max(1, main.clientWidth))));
-      const current = items[index];
-      const innerScroll = current ? current.scrollTop : 0;
-      enabled = false;
-      if (footer && footer.parentElement === main) {
-        footer.parentElement.removeChild(footer);
-        document.body.insertBefore(footer, footerAnchor);
-      }
-      document.body.classList.remove("horizontal-mode");
-      main.scrollLeft = 0;
-      setPressed(false);
-      window.requestAnimationFrame(() => {
-        if (current) window.scrollTo({ top: current.getBoundingClientRect().top + window.scrollY + innerScroll, behavior: reducedMotion ? "auto" : "smooth" });
-      });
-    };
-
-    toggle.addEventListener("click", () => {
-      if (enabled) disable();
-      else enable();
-    });
-
-    main.addEventListener("wheel", (event) => {
-      if (!enabled) return;
-      const panel = event.target instanceof Element ? event.target.closest("main > section, main > footer") : null;
-      if (event.shiftKey && panel && panel.scrollHeight > panel.clientHeight + 1) {
-        const before = panel.scrollTop;
-        panel.scrollTop += event.deltaY;
-        if (panel.scrollTop !== before) {
-          event.preventDefault();
-          return;
-        }
-      }
-      const rawDelta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
-      if (!rawDelta) return;
-      event.preventDefault();
-      const multiplier = event.deltaMode === 1 ? 28 : event.deltaMode === 2 ? main.clientWidth : 1;
-      main.scrollLeft += rawDelta * multiplier;
-    }, { passive: false });
-  }
-
   function setupAboutThoughts() {
     const notes = [
       "The detail I nearly remove is often the one that makes the character.",
@@ -589,7 +507,6 @@
     setupAgeGate();
     setupLightbox();
     setupMonitor();
-    setupHorizontalScroll();
     setupAudioAndEffects();
     setupRevealsAndNav();
     setupParallax();

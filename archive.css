@@ -391,20 +391,6 @@ body.fx-off [data-parallax]{translate:0 0!important}
   [data-parallax]{translate:0 0!important}
 }
 
-/* Optional full-viewport horizontal reading mode. */
-body{--site-header-height:76px}
-body.horizontal-mode{height:100svh;overflow:hidden;overscroll-behavior:none}
-body.horizontal-mode #main{display:flex;flex-flow:row nowrap;align-items:stretch;width:100%;height:calc(100svh - var(--site-header-height));min-height:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#ff263b #131318;touch-action:pan-x pan-y}
-body.horizontal-mode #main>section,body.horizontal-mode #main>.site-footer{flex:0 0 100%;width:100%;max-width:none;height:100%;min-height:0;max-height:100%;margin:0;overflow-x:hidden;overflow-y:auto;scroll-snap-align:start;overscroll-behavior:contain;touch-action:pan-x pan-y}
-body.horizontal-mode #main>section{scroll-margin:0}
-body.horizontal-mode #main>.site-footer{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1.5rem;padding:2rem clamp(1rem,7vw,5rem)}
-body.horizontal-mode #main::-webkit-scrollbar{height:4px}
-body.horizontal-mode #main::-webkit-scrollbar-thumb{background:#ff263b}
-body.horizontal-mode #main::-webkit-scrollbar-track{background:#131318}
-body.horizontal-mode .work-section,body.horizontal-mode .adult-section,body.horizontal-mode .about-section,body.horizontal-mode .commission-section,body.horizontal-mode .contact-section,body.horizontal-mode .info-section{box-sizing:border-box}
-@media(max-width:780px){body{--site-header-height:98px}}
-@media(max-width:560px){body.horizontal-mode #main{height:calc(100svh - 98px)}}
-
 @keyframes page-signal{0%{opacity:.75;background:#fff}28%{opacity:.12;background:#ff3424}52%{opacity:.64;background:#ff3424}100%{opacity:0;background:#050505}}
 
 @media(max-width:780px){
@@ -413,9 +399,3 @@ body.horizontal-mode .work-section,body.horizontal-mode .adult-section,body.hori
   #main>section.page-section{width:100%;max-width:none;margin-right:0;margin-left:0}
   #main>.night-header{width:100%;max-width:none}
 }
-
-/* Keep horizontal panels visible and map the mouse wheel to horizontal travel. */
-body.horizontal-mode #main .js-reveal{opacity:1!important;transform:none!important;filter:none!important}
-body.horizontal-mode #main,body.horizontal-mode #main>section,body.horizontal-mode #main>.site-footer{opacity:1;filter:none}
-.monitor-scroll-hint{display:none;margin:.35rem 0 0;color:#aaa5bd;font:.82rem var(--font-terminal);line-height:1.3}
-body.horizontal-mode .monitor-scroll-hint{display:block}
