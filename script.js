@@ -118,12 +118,19 @@
     image.loading = "lazy";
     image.decoding = "async";
     image.src = work.thumb;
-    if (work.thumb !== work.src) {
-      image.addEventListener("error", () => {
-        if (image.src.endsWith(escapeUrlFile(work.base))) return;
+    let retriedFullSize = false;
+    image.addEventListener("error", () => {
+      if (!retriedFullSize && work.thumb !== work.src) {
+        retriedFullSize = true;
         image.src = work.src;
-      }, { once: true });
-    }
+        return;
+      }
+      button.remove();
+      const grid = button.closest(".art-grid");
+      const remaining = grid ? grid.querySelectorAll(".art-card").length : 0;
+      if (grid && grid.id === "artGrid") $("workCount").textContent = remaining + (remaining === 1 ? " piece" : " pieces");
+      if (grid && grid.id === "adultArtGrid") $("adultCount").textContent = remaining + (remaining === 1 ? " RECORD" : " RECORDS");
+    });
     const number = document.createElement("span");
     number.className = "art-card__index";
     number.textContent = work.number === "wip01" || work.number === "wip02" ? "SK" : work.number;
