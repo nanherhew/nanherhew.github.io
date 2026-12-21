@@ -522,16 +522,21 @@
     });
 
     main.addEventListener("wheel", (event) => {
-      if (!enabled || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+      if (!enabled) return;
       const panel = event.target instanceof Element ? event.target.closest("main > section, main > footer") : null;
-      if (panel && panel.scrollHeight > panel.clientHeight + 1) {
-        const canScrollDown = event.deltaY > 0 && panel.scrollTop + panel.clientHeight < panel.scrollHeight - 1;
-        const canScrollUp = event.deltaY < 0 && panel.scrollTop > 1;
-        if (canScrollDown || canScrollUp) return;
+      if (event.shiftKey && panel && panel.scrollHeight > panel.clientHeight + 1) {
+        const before = panel.scrollTop;
+        panel.scrollTop += event.deltaY;
+        if (panel.scrollTop !== before) {
+          event.preventDefault();
+          return;
+        }
       }
+      const rawDelta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+      if (!rawDelta) return;
       event.preventDefault();
-      const delta = event.deltaMode === 1 ? event.deltaY * 28 : event.deltaMode === 2 ? event.deltaY * main.clientWidth : event.deltaY;
-      main.scrollLeft += delta;
+      const multiplier = event.deltaMode === 1 ? 28 : event.deltaMode === 2 ? main.clientWidth : 1;
+      main.scrollLeft += rawDelta * multiplier;
     }, { passive: false });
   }
 

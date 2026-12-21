@@ -413,3 +413,9 @@ body.horizontal-mode .work-section,body.horizontal-mode .adult-section,body.hori
   #main>section.page-section{width:100%;max-width:none;margin-right:0;margin-left:0}
   #main>.night-header{width:100%;max-width:none}
 }
+
+/* Keep horizontal panels visible and map the mouse wheel to horizontal travel. */
+body.horizontal-mode #main .js-reveal{opacity:1!important;transform:none!important;filter:none!important}
+body.horizontal-mode #main,body.horizontal-mode #main>section,body.horizontal-mode #main>.site-footer{opacity:1;filter:none}
+.monitor-scroll-hint{display:none;margin:.35rem 0 0;color:#aaa5bd;font:.82rem var(--font-terminal);line-height:1.3}
+body.horizontal-mode .monitor-scroll-hint{display:block}
