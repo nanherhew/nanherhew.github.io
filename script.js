@@ -46,36 +46,62 @@
     return name.replace(/\s\(\d+\)(?=\.[^.]+$)/, "");
   }
 
-  function classify(name) {
+  function classify(name, relativePath) {
     const stem = normalizedName(name).replace(/\.[^.]+$/, "").toLowerCase();
     const numeric = stem.match(/^0*(\d+)$/);
     const id = numeric ? String(Number(numeric[1])).padStart(2, "0") : stem;
-    const adult = /^(adult|nsfw)[-_ ]/i.test(name) || ["02", "03", "07", "wip01"].includes(id);
-    let category = "characters";
-    if (/^wip[-_ ]?/i.test(stem)) category = "sketches";
-    if (id === "08" || id === "03" || id === "07" || /\bbara\b/i.test(stem)) category = "bara";
-    if (adult && /^wip[-_ ]?/i.test(stem)) category = "sketches";
+    const folders = relativePath.split("/").slice(0, -1).map((part) => part.toLowerCase());
+    const adult = folders.some((part) => ["adult", "nsfw", "18-plus"].includes(part)) ||
+      /^(adult|nsfw)[-_ ]/i.test(name) ||
+      (folders.length === 0 && ["02", "03", "07", "wip01"].includes(id));
+    let category = "drawing";
+    if (folders.some((part) => ["ui-ux", "uiux", "ui", "ux", "interface"].includes(part))) category = "ui-ux";
+    else if (folders.some((part) => ["graphics", "graphic", "graphic-design", "branding"].includes(part))) category = "graphics";
+    else if (folders.some((part) => ["mockups", "mockup"].includes(part))) category = "mockups";
     return { adult, category, id };
   }
 
   async function discoverWorks() {
     const commit = location.pathname.match(/^\/[^/]+\/[^/]+\/([a-f0-9]{40})\//i);
     const ref = commit ? commit[1] : "main";
-    const endpoint = "https://api.github.com/repos/nanherhew/nanherhew.github.io/contents/arts?ref=" + encodeURIComponent(ref);
+    const endpoint = "https://api.github.com/repos/nanherhew/nanherhew.github.io/git/trees/" + encodeURIComponent(ref) + "?recursive=1";
     try {
       const response = await fetch(endpoint, { headers: { Accept: "application/vnd.github+json" } });
       if (!response.ok) throw new Error("Artwork index unavailable");
-      const files = await response.json();
-      const byBase = new Map();
-      for (const file of files) {
-        if (!file || file.type !== "file" || !/\.(jpe?g|png|webp|gif|avif)$/i.test(file.name)) continue;
-        if (/^(hero|age-banner)(?:\s\(\d+\))?\./i.test(file.name)) continue;
-        const base = normalizedName(file.name);
-        const key = base.toLowerCase();
-        const previous = byBase.get(key);
-        if (!previous || Number(file.size || 0) > Number(previous.size || 0)) byBase.set(key, file);
+      const tree = await response.json();
+      const allImages = (tree.tree || []).filter((file) =>
+        file && file.type === "blob" && /^arts\//i.test(file.path || "") &&
+        /\.(jpe?g|png|webp|gif|avif)$/i.test(file.path)
+      );
+      const availablePaths = new Set(allImages.map((file) => file.path));
+      const byFile = new Map();
+      for (const file of allImages) {
+        const relative = file.path.slice("arts/".length);
+        const parts = relative.split("/");
+        if (parts.some((part) => part.toLowerCase() === "thumbs")) continue;
+        const name = parts[parts.length - 1];
+        if (/^(hero|age-banner)(?:\s\(\d+\))?\./i.test(name)) continue;
+        const parent = parts.slice(0, -1).join("/");
+        const base = normalizedName(name);
+        const key = (parent ? parent + "/" : "") + base.toLowerCase();
+        const previous = byFile.get(key);
+        if (!previous || Number(file.size || 0) > Number(previous.size || 0)) {
+          byFile.set(key, { name, path: file.path, size: file.size || 0 });
+        }
       }
-      return [...byBase.values()];
+      return [...byFile.values()].map((file) => {
+        const relative = file.path.slice("arts/".length);
+        const parts = relative.split("/");
+        const name = parts[parts.length - 1];
+        const parent = parts.slice(0, -1).join("/");
+        const thumbPath = parent
+          ? "arts/" + parent + "/thumbs/" + name
+          : "arts/thumbs/" + normalizedName(name);
+        return {
+          ...file,
+          thumbPath: availablePaths.has(thumbPath) ? thumbPath : file.path
+        };
+      });
     } catch {
       return [];
     }
@@ -85,23 +111,51 @@
     return files.map((file, index) => {
       const name = file.name;
       const base = normalizedName(name);
-      const tags = classify(base);
-      const safeUrl = "./arts/" + escapeUrlFile(name);
-      const thumbMatch = base.match(/^(?:0[1-8]|wip0[12])\.(?:jpe?g|png)$/i);
-      const thumb = thumbMatch ? "./arts/thumbs/" + escapeUrlFile(base) : safeUrl;
+      const tags = classify(name, file.path.slice("arts/".length));
       return {
-        name, base, src: safeUrl, thumb,
+        name, base, path: file.path,
+        src: "./" + escapeUrlFile(file.path),
+        thumb: "./" + escapeUrlFile(file.thumbPath || file.path),
         title: filenameTitle(base),
         category: tags.category,
         adult: tags.adult,
-        number: tags.id,
+        number: tags.id === "wip01" || tags.id === "wip02" ? "SK" : (/^\d+$/.test(tags.id) ? tags.id : String(index + 1).padStart(2, "0")),
         index: String(index + 1).padStart(2, "0")
       };
-    }).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
+    }).sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true, sensitivity: "base" }));
   }
 
   function categoryLabel(category) {
-    return category === "sketches" ? "Sketch" : category === "bara" ? "Bara" : "Character";
+    return category === "ui-ux" ? "UI / UX" :
+      category === "graphics" ? "Graphic design" :
+      category === "mockups" ? "Mockup" : "Drawing";
+  }
+
+  function categoryDescription(category) {
+    return category === "ui-ux" ? "Interface design / user experience" :
+      category === "graphics" ? "Graphic design / visual identity" :
+      category === "mockups" ? "Mockup / presentation" :
+      "Character illustration / original artwork";
+  }
+
+  function renderProfileWorks() {
+    const container = $("profileGallery");
+    if (!container) return;
+    container.replaceChildren();
+    state.works.filter((work) => !work.adult).slice(0, 3).forEach((work, index) => {
+      const figure = document.createElement("figure");
+      figure.className = "profile-gallery__item";
+      figure.style.setProperty("--tilt", (index === 1 ? 1.2 : -1.1) + "deg");
+      const image = document.createElement("img");
+      image.src = work.thumb;
+      image.alt = work.title + " — selected public illustration";
+      image.loading = "lazy";
+      image.decoding = "async";
+      const caption = document.createElement("figcaption");
+      caption.textContent = work.title;
+      figure.append(image, caption);
+      container.append(figure);
+    });
   }
 
   function makeCard(work, index, adult) {
@@ -133,7 +187,7 @@
     });
     const number = document.createElement("span");
     number.className = "art-card__index";
-    number.textContent = work.number === "wip01" || work.number === "wip02" ? "SK" : work.number;
+    number.textContent = work.number;
     visual.append(image, number);
 
     const caption = document.createElement("span");
@@ -246,7 +300,9 @@
     $("lightboxImage").src = work.src;
     $("lightboxImage").alt = work.title + " — illustration by Nanher Hew";
     $("lightboxTitle").textContent = work.title;
-    $("lightboxMeta").textContent = categoryLabel(work.category) + " / " + work.number;
+    $("lightboxKicker").textContent = categoryLabel(work.category).toUpperCase() + " / PROJECT";
+    $("lightboxDescription").textContent = categoryDescription(work.category);
+    $("lightboxMeta").textContent = work.path.replace(/^arts\//, "") + " / " + work.number;
     $("lightboxCounter").textContent = String(state.lightboxIndex + 1).padStart(2, "0") + " / " + String(state.lightboxItems.length).padStart(2, "0");
   }
 
@@ -514,6 +570,7 @@
     discoverWorks().then((files) => {
       state.works = mapFiles(files);
       updateGallery();
+      renderProfileWorks();
       $("announcer").textContent = state.works.length + " artworks found.";
     });
   }

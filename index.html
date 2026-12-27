@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#10060a">
-  <meta name="color-scheme" content="dark">
-  <meta name="description" content="Nanher Hew — an after-hours archive of character art and illustration.">
+  <meta name="theme-color" content="#171717">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Nanher Hew — character art, illustration, and visual design portfolio.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Nanher Hew — Mental Archive">
-  <meta property="og:description" content="Characters drifting through the after-hours.">
+  <meta property="og:title" content="Nanher Hew — Portfolio">
+  <meta property="og:description" content="Character art, illustration, and visual design by Nanher Hew.">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Nanher Hew — Mental Archive</title>
+  <title>Nanher Hew — Portfolio</title>
   <link rel="icon" href="./favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./archive.css">
   <script src="./script.js" defer></script>
 </head>
@@ -58,7 +58,7 @@
   <header class="site-header">
     <a class="wordmark" href="#top" aria-label="Nanher Hew, core"><span class="wordmark__mark" aria-hidden="true">NH</span><span>NANHER <b>HEW</b></span></a>
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="#top">Core</a><a href="#memory-bank">Memory</a><a href="#association-index">Index</a><a class="site-nav__adult" href="#adult-archive">18+</a><a href="#identity-record">About</a><a href="#commission-protocol">Commissions</a><a href="#external-connections">Contact</a><a href="#system-documents">Info</a>
+      <a href="#top">Cover</a><a href="#identity-record">About</a><a href="#memory-bank">Work</a><a href="#association-index">Index</a><a class="site-nav__adult" href="#adult-archive">18+</a><a href="#commission-protocol">Commissions</a><a href="#external-connections">Contact</a><a href="#system-documents">Info</a>
     </nav>
     <div class="header-actions">
       <button id="monitorToggle" class="utility-button" type="button" aria-expanded="false" aria-controls="studioMonitor"><span class="heartbeat-dot" aria-hidden="true"></span>Monitor</button>
@@ -80,43 +80,67 @@
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="introTitle">
-      <div class="hero__ambient hero__ambient--one" aria-hidden="true" data-parallax="17"></div><div class="hero__ambient hero__ambient--two" aria-hidden="true" data-parallax="10"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__collage" aria-hidden="true"><img src="./arts/retro-desk-collage.png" alt="" fetchpriority="high"></div>
+      <div class="hero__topline"><span>NH / NANHER HEW</span><span>CHARACTER ART · VISUAL DESIGN</span><span>2026</span></div>
+      <span class="hero__corner-mark" aria-hidden="true">↙</span>
       <div class="hero__copy">
-        <p class="eyebrow"><span class="live-dot"></span> NANHER HEW <i>/</i> CHARACTER ARTIST <span class="hero__record">RECORD 001</span></p>
-        <h1 id="introTitle" data-parallax="6"><span class="hero__name">NANHER</span><span class="hero__name hero__name--second">HEW<span class="hero__star">✳</span></span><span class="hero__caption">HIS WORLD / INNER CONSCIOUSNESS</span></h1>
-        <a class="hero__jump" href="#memory-bank"><span>Scroll into the archive</span><b aria-hidden="true">↓</b></a>
+        <p class="eyebrow"><span class="live-dot"></span> INDEPENDENT ARTIST / PORTFOLIO</p>
+        <h1 id="introTitle"><span>NANHER</span><span>HEW</span></h1>
+        <p class="hero__caption">Character artist <i>·</i> Illustrator</p>
+        <a class="hero__jump" href="#identity-record">Explore the work <b aria-hidden="true">↓</b></a>
       </div>
-      <div class="hero__stage" aria-label="Nanher Hew character illustration">
-        <span class="hero__kanji" lang="ja" aria-hidden="true" data-parallax="23">夢</span>
-        <span class="hero__orbit hero__orbit--one" aria-hidden="true" data-parallax="12"></span><span class="hero__orbit hero__orbit--two" aria-hidden="true" data-parallax="18"></span>
-        <img class="hero__character" src="./arts/hero.PNG" alt="Nanher Hew’s smiling character, raising one arm" fetchpriority="high" data-parallax="11">
-        <span class="hero__floating hero__floating--a" data-parallax="16">NH.84</span><span class="hero__floating hero__floating--b" data-parallax="9">DREAM<br>STATE</span>
-      </div>
-      <div class="hero__side-code" aria-hidden="true" data-parallax="5">夢を見ている / STAY A LITTLE LONGER / 84.7 FM</div>
-      <div class="hero__bottom" data-parallax="4"><span>01—08 / CHARACTERS &amp; FRAGMENTS</span><span>SCROLL TO REMEMBER <b>⌄</b></span><span>35° 41′ N / AFTER MIDNIGHT</span></div>
+      <div class="hero__annotations" aria-hidden="true"><span>DRAWN / BUILT / REMEMBERED</span><span>FILE 001 — NANHER HEW</span></div>
     </section>
+    <div class="page-divider" aria-hidden="true"><img src="./arts/branding-divider.gif" alt=""></div>
 
-    <section class="night-header" aria-label="Pixel-art city skyline">
-      <img src="https://img.itch.zone/aW1nLzE3NDEzMzMyLnBuZw==/original/q2CPmG.png" alt="Pixel-art city skyline at sunset by ansimuz" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-parallax="7">
-      <div class="night-header__caption"><span>NEON CITY / MEMORY 03</span><a href="https://ansimuz.itch.io/cyberpunk-street-environment/devlog/784831/city-skyline" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">ART BY ANSIMUZ · CC0 ↗</a></div>
+    <section class="about-section profile-page page-section" id="identity-record" aria-labelledby="aboutTitle">
+      <div class="profile-portrait" data-parallax="9">
+        <span class="profile-portrait__label">DRAWN BY NANHER / 01</span>
+        <img src="./arts/hero.PNG" alt="Nanher Hew's character illustration" loading="lazy" decoding="async">
+        <span class="profile-portrait__stamp">NH<br>84</span>
+      </div>
+      <div class="profile-copy">
+        <p class="eyebrow">PROFILE / CHARACTER ARTIST</p>
+        <h2 id="aboutTitle"><span>HI, I'M</span><em>NANHER HEW</em></h2>
+        <p class="profile-copy__role">The artist behind it.</p>
+        <p class="about-section__thought" id="aboutThought" aria-live="polite">The detail I nearly remove is often the one that makes the character.</p>
+        <div class="profile-facts">
+          <div><h3>FOCUS</h3><p>Character illustration<br>Original characters<br>Visual storytelling</p></div>
+          <div><h3>IN THE ARCHIVE</h3><p>Selected drawings<br>Sketchbook<br>Commissions in USD</p></div>
+        </div>
+        <button class="about-section__next" id="nextThought" type="button">NEXT NOTE <span aria-hidden="true">↻</span></button>
+      </div>
+      <aside class="profile-index" aria-label="Portfolio details">
+        <span>ARTIST INDEX</span>
+        <strong>02 / 04</strong>
+        <p>Drawing<br>UI / UX<br>Graphic design<br>Mockups</p>
+        <a href="#memory-bank">VIEW THE WORK <b aria-hidden="true">↘</b></a>
+      </aside>
+      <div class="profile-gallery" id="profileGallery" aria-label="Selected public illustrations"></div>
     </section>
+    <div class="page-divider" aria-hidden="true"><img src="./arts/branding-divider.gif" alt=""></div>
+
+
 
     <section class="work-section page-section" id="memory-bank" aria-labelledby="workTitle">
       <div class="section-heading">
-        <div><p class="eyebrow">SELECTED WORK / FROM THE ARCHIVE</p><h2 id="workTitle"><span>MEMORY</span><em>BANK</em><b>.</b></h2></div>
-        <p class="section-heading__aside">A few things that stayed.</p>
+        <div><p class="eyebrow">PROJECT INDEX / 01—04</p><h2 id="workTitle"><span>THE</span><em>WORK</em><b>.</b></h2></div>
+        <p class="section-heading__aside">A field guide to the things I make.</p>
       </div>
       <div class="work-toolbar" id="association-index">
         <div class="filter-list" id="workFilters" role="group" aria-label="Filter artwork">
           <button class="filter-chip is-active" type="button" aria-pressed="true" data-filter="all">All</button>
-          <button class="filter-chip" type="button" aria-pressed="false" data-filter="characters">Characters</button>
-          <button class="filter-chip" type="button" aria-pressed="false" data-filter="bara">Bara</button>
-          <button class="filter-chip" type="button" aria-pressed="false" data-filter="sketches">Sketchbook</button>
+          <button class="filter-chip" type="button" aria-pressed="false" data-filter="drawing">Drawing</button>
+          <button class="filter-chip" type="button" aria-pressed="false" data-filter="ui-ux">UI / UX</button>
+          <button class="filter-chip" type="button" aria-pressed="false" data-filter="graphics">Graphic design</button>
+          <button class="filter-chip" type="button" aria-pressed="false" data-filter="mockups">Mockups</button>
         </div>
         <div class="work-toolbar__right"><span id="workCount" class="work-count" aria-live="polite"></span><button id="surpriseButton" class="surprise-button" type="button">Shuffle <b aria-hidden="true">↗</b></button></div>
       </div>
-      <div class="art-grid" id="artGrid" aria-live="polite"><p class="archive-loading">Finding the pictures...</p></div>
+      <div class="art-grid" id="artGrid" aria-live="polite"><p class="archive-loading">Loading projects...</p></div>
     </section>
+    <div class="page-divider" aria-hidden="true"><img src="./arts/branding-divider.gif" alt=""></div>
 
     <section class="adult-section page-section" id="adult-archive" aria-labelledby="adultTitle">
       <div class="adult-section__content">
@@ -125,32 +149,38 @@
       </div>
       <div id="adultGallery" class="adult-gallery" hidden><div class="adult-gallery__head"><h3>AFTER HOURS</h3><span id="adultCount"></span></div><div class="art-grid art-grid--adult" id="adultArtGrid" aria-live="polite"></div></div>
     </section>
+    <div class="page-divider" aria-hidden="true"><img src="./arts/branding-divider.gif" alt=""></div>
 
-    <section class="about-section page-section" id="identity-record" aria-labelledby="aboutTitle">
-      <div class="about-section__visual"><span class="about-section__glyph" lang="ja" aria-hidden="true" data-parallax="24">心</span><img src="./arts/hero.PNG" alt="" loading="lazy" aria-hidden="true" data-parallax="12"><span class="about-section__vertical" data-parallax="8">A NAME IN THE STATIC</span></div>
-      <div class="about-section__copy"><p class="eyebrow">IDENTITY / NANHER HEW</p><h2 id="aboutTitle"><span>NANHER</span><em>HEW</em><b>THE ARTIST BEHIND IT.</b></h2><p class="about-section__thought" id="aboutThought" aria-live="polite">The detail I nearly remove is often the one that makes the character.</p><button class="about-section__next" id="nextThought" type="button">NEXT NOTE <span aria-hidden="true">↻</span></button></div>
-      <div class="about-section__banner" aria-label="Nanher Hew character archive signal" data-parallax="5"><span class="about-section__banner-tag">NH // ORBITAL FILE 01</span><span class="about-section__banner-copy">INNER SPACE · CHARACTER STUDIES · 84.7 FM</span><span class="about-section__banner-live"><i aria-hidden="true"></i> SIGNAL STABLE</span></div>
-    </section>
+
 
     <section class="commission-section page-section" id="commission-protocol" aria-labelledby="commissionTitle">
       <div class="commission-intro"><p class="eyebrow">COMMISSION INFO</p><h2 id="commissionTitle"><span>MAKE</span><em>SOMETHING</em><b>TOGETHER.</b></h2><p>USD · Final scope and timing are agreed directly.</p><a class="commission-cta" href="https://discord.gg/KxpdYMte" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Ask about a commission <span aria-hidden="true">↗</span></a></div>
       <div class="price-list" aria-label="Commission prices in US dollars"><div class="price-list__head"><span>ILLUSTRATION</span><span>USD</span></div><div class="price-row"><span>Sketch</span><strong>$20</strong></div><div class="price-row"><span>Headshot</span><strong>$25</strong></div><div class="price-row"><span>Bust</span><strong>$30</strong></div><div class="price-row"><span>Half body</span><strong>$40</strong></div><div class="price-row"><span>Full body</span><strong>$55</strong></div><div class="price-row price-row--add"><span>Extra character</span><strong>+$25</strong></div><div class="price-row price-row--add"><span>Complex background</span><strong>+$15</strong></div><div class="price-row price-row--add"><span>Commercial use</span><strong>+50%</strong></div></div>
     </section>
+    <div class="page-divider" aria-hidden="true"><img src="./arts/branding-divider.gif" alt=""></div>
 
     <section class="contact-section page-section" id="external-connections" aria-labelledby="contactTitle"><div class="contact-section__copy"><p class="eyebrow">ELSEWHERE, STILL CONNECTED</p><h2 id="contactTitle"><span>FIND</span><em>NANHER</em><b>OUT THERE.</b></h2><p>For a commission, collaboration, or a late-night hello.</p></div><nav class="social-list" aria-label="Public profiles"><a href="https://www.instagram.com/nanherhew/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><span>01</span><strong>Instagram</strong><b aria-hidden="true">↗</b></a><a href="https://x.com/NanherHew" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><span>02</span><strong>X / Twitter</strong><b aria-hidden="true">↗</b></a><a href="https://bsky.app/profile/nanherhew.bsky.social" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><span>03</span><strong>Bluesky</strong><b aria-hidden="true">↗</b></a><a href="https://ko-fi.com/nanherhew" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><span>04</span><strong>Ko-fi</strong><b aria-hidden="true">↗</b></a><a href="https://discord.gg/KxpdYMte" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><span>05</span><strong>Discord</strong><b aria-hidden="true">↗</b></a></nav></section>
+    <div class="page-divider" aria-hidden="true"><img src="./arts/branding-divider.gif" alt=""></div>
 
     <section class="info-section page-section" id="system-documents" aria-labelledby="infoTitle"><div><p class="eyebrow">SMALL PRINT / OPEN BOOK</p><h2 id="infoTitle"><span>INFO</span><em>&amp; TERMS.</em></h2></div><div class="info-section__links"><a href="./legal.html#privacy">Privacy <span>↗</span></a><a href="./legal.html#terms">Site &amp; commission terms <span>↗</span></a></div></section>
+    <div class="page-divider" aria-hidden="true"><img src="./arts/branding-divider.gif" alt=""></div>
   </main>
 
   <footer class="site-footer"><a class="wordmark wordmark--footer" href="#top"><span class="wordmark__mark">NH</span><span>NANHER HEW</span></a><span>© Nanher Hew</span><a href="./legal.html">PRIVACY &amp; TERMS ↗</a></footer>
 
   <dialog id="ageGate" class="modal age-modal" aria-labelledby="ageTitle" aria-describedby="ageDescription"><div class="age-modal__top"><span>18+ / RESTRICTED</span><button id="ageClose" type="button" aria-label="Keep gallery closed">×</button></div><p class="eyebrow">AFTER HOURS</p><h2 id="ageTitle"><span>ARE YOU</span><em>18 OR OLDER?</em></h2><p id="ageDescription">This gallery contains adult artwork. Continue only if you are 18 or older.</p><div class="modal-actions"><button id="ageEnter" class="modal-button modal-button--yes" type="button">Yes, enter <span aria-hidden="true">↗</span></button><button id="ageLeave" class="modal-button" type="button">Keep it closed</button></div><p class="age-modal__fine">Your answer is remembered for this browser session.</p></dialog>
 
-  <dialog id="lightbox" class="modal lightbox" aria-labelledby="lightboxTitle"><div class="lightbox__top"><span id="lightboxCounter">01 / 01</span><button id="lightboxClose" type="button" aria-label="Close artwork">×</button></div><button id="lightboxPrev" class="lightbox__arrow lightbox__arrow--prev" type="button" aria-label="Previous artwork">←</button><figure><img id="lightboxImage" src="" alt=""><figcaption><h2 id="lightboxTitle"></h2><span id="lightboxMeta"></span></figcaption></figure><button id="lightboxNext" class="lightbox__arrow lightbox__arrow--next" type="button" aria-label="Next artwork">→</button></dialog>
+  <dialog id="lightbox" class="modal project-detail" aria-labelledby="lightboxTitle">
+    <div class="project-detail__top"><span id="lightboxCounter">01 / 01</span><button id="lightboxClose" type="button" aria-label="Close project">×</button></div>
+    <div class="project-detail__body">
+      <div class="project-detail__copy"><p class="eyebrow" id="lightboxKicker">PROJECT / DRAWING</p><h2 id="lightboxTitle"></h2><p class="project-detail__description" id="lightboxDescription"></p><p class="project-detail__meta" id="lightboxMeta"></p><div class="project-detail__arrows"><button id="lightboxPrev" type="button" aria-label="Previous project">← Previous</button><button id="lightboxNext" type="button" aria-label="Next project">Next →</button></div></div>
+      <figure class="project-detail__visual"><img id="lightboxImage" src="" alt=""><figcaption>PORTFOLIO FILE / NANHER HEW</figcaption></figure>
+    </div>
+  </dialog>
 
   <div class="screen-overlay" aria-hidden="true"></div>
-  <audio id="entryTerminal" src="./arts/sfx/access-terminal.ogg" preload="none"></audio>
-  <audio id="entryPortal" src="./arts/sfx/access-portal.ogg" preload="none"></audio>
+  <audio id="entryTerminal" src="./arts/sfx/entry-click.mp3" preload="none"></audio>
+  <audio id="entryPortal" src="./arts/sfx/entry-authorize.mp3" preload="none"></audio>
   <audio id="ambientMusic" src="./arts/ambient.mp3" preload="none" loop></audio>
   <div id="announcer" class="visually-hidden" aria-live="polite"></div>
 </body>
