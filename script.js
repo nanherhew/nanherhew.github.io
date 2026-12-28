@@ -80,7 +80,7 @@
         const parts = relative.split("/");
         if (parts.some((part) => part.toLowerCase() === "thumbs")) continue;
         const name = parts[parts.length - 1];
-        if (/^(hero|age-banner)(?:\s\(\d+\))?\./i.test(name)) continue;
+        if (/^(?:hero|age-banner|(?:archive|practice|room)-divider|corner-tape(?:-blur-\d+)?|retro-desk-collage)(?:\s\(\d+\))?\./i.test(name)) continue;
         const parent = parts.slice(0, -1).join("/");
         const base = normalizedName(name);
         const key = (parent ? parent + "/" : "") + base.toLowerCase();

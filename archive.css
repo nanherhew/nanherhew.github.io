@@ -875,3 +875,7 @@ body.fx-off .screen-overlay{display:none}
  .hero .corner-ribbon--near,.project-detail .corner-ribbon--near{right:-95px;bottom:-62px;width:380px;height:54px}
  .corner-ribbon--dash{top:12px;right:14px;width:78px;height:3px}
 }
+
+/* Crimson outline lettering for the commission headline. */
+.commission-intro h2 em{color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:2px #dc143c;text-shadow:0 0 16px #dc143c38}
+@supports not (-webkit-text-stroke:1px #dc143c){.commission-intro h2 em{color:#dc143c}}
