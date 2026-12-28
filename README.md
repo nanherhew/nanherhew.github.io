@@ -9,7 +9,7 @@ Static portfolio for Nanher Hew, with an editorial graphite-and-paper visual sys
 - `script.js`: entry sequence, monitor, parallax, artwork discovery, category filters, and full-screen project presentation.
 - `legal.html`: privacy notice and site terms in English.
 - `arts/retro-desk-collage.png`: transparent retro-device collage for the cover.
-- `arts/branding-divider.gif`: animated divider supplied for the portfolio.
+- `arts/archive-divider.gif`: animated divider supplied for the portfolio.
 - `arts/sfx/entry-click.mp3` and `arts/sfx/entry-authorize.mp3`: ElevenLabs-generated entry effects.
 - `arts/ambient.mp3`: existing optional ambient track. It plays only when a visitor turns sound on.
 - `favicon.png`: the red kanji mark.
