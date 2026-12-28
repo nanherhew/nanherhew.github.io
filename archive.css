@@ -797,3 +797,57 @@ body.fx-off .screen-overlay{display:none}
   *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .js-reveal{opacity:1;transform:none}
 }
+
+
+/* Corner tape layers and poster typography */
+.page-section{position:relative;isolation:isolate}
+.page-section>.corner-ribbons{position:absolute;z-index:1;inset:0;overflow:hidden;pointer-events:none}
+.page-section>:not(.corner-ribbons){position:relative;z-index:2}
+.hero>.corner-ribbons{z-index:2}
+.hero>.corner-ribbons~*{z-index:3}
+.corner-ribbons{position:absolute;z-index:2;inset:0;overflow:hidden;pointer-events:none}
+.corner-ribbon{position:absolute;display:block;width:clamp(390px,48vw,760px);height:clamp(38px,5vw,68px);background-image:url("./arts/room-divider.gif");background-repeat:repeat-x;background-position:center;background-size:auto 100%;opacity:.62;will-change:transform,filter}
+.corner-ribbon--far{top:clamp(-4.8rem,-4vw,-2rem);left:clamp(-11rem,-9vw,-4.5rem);filter:blur(.7px);transform:translate3d(var(--parallax-x,0px),var(--parallax-y,0px),0) rotate(-38deg) scale(.72)}
+.corner-ribbon--near{right:clamp(-14rem,-10vw,-5rem);bottom:clamp(-5.6rem,-5vw,-2.5rem);width:clamp(520px,66vw,1020px);height:clamp(58px,8vw,112px);filter:blur(3.2px);opacity:.43;transform:translate3d(var(--parallax-x,0px),var(--parallax-y,0px),0) rotate(-38deg) scale(1.18)}
+.hero .corner-ribbon--far{top:-5rem;left:-9rem}
+.hero .corner-ribbon--near{right:-12rem;bottom:-5rem}
+.project-detail{isolation:isolate;overflow:hidden;background-color:#090809;background-image:radial-gradient(ellipse at 76% 50%,#d9432718,transparent 42%),linear-gradient(130deg,#ef4c300c,transparent 38% 68%,#28d9ff09)}
+.project-detail::before{position:absolute;z-index:0;top:50%;left:50%;width:min(64vw,1000px);aspect-ratio:1.8;border:1px solid #f2eee719;content:"";transform:translate(-50%,-50%) rotate(-4deg);pointer-events:none}
+.project-detail__top,.project-detail__body{position:relative;z-index:2}
+.project-detail__copy h2{max-width:9ch;color:#f3eee7;-webkit-text-stroke:1px #ef4c30;text-shadow:4px 4px 0 #ef4c30,8px 8px 0 #ef4c301c,-2px -2px 0 #28d9ff38;transform:skewX(-3deg);transform-origin:left center}
+.project-detail__copy .eyebrow{display:inline-block;padding-bottom:.5rem;border-bottom:2px solid #ef4c30}
+.project-detail__description{padding-left:.9rem;border-left:2px solid #ef4c30}
+.project-detail__visual{isolation:isolate}
+.project-detail__visual::before{z-index:0;border:1px solid #ef4c30;box-shadow:0 0 35px #ef4c301c;transform:rotate(-4deg)}
+.project-detail__visual::after{position:absolute;z-index:0;right:-.08em;bottom:-.08em;color:transparent;-webkit-text-stroke:1px #ef4c3055;content:"NH";font:900 clamp(9rem,22vw,23rem)/.7 var(--font-display);letter-spacing:-.12em;pointer-events:none}
+.project-detail__visual img{z-index:1}
+.project-detail__visual figcaption{z-index:2;right:.2rem;bottom:-1.35rem;padding:.45rem .6rem;background:#ef4c30;color:#080808;transform:rotate(-2deg)}
+.hero h1{ text-shadow:4px 4px 0 #090809,8px 8px 0 #df3d2255}
+.hero h1 span:first-child{color:#df3d22;transform:skewX(-4deg) scaleX(1.04)}
+.hero h1 span:nth-child(2){color:#f4f0e8;-webkit-text-stroke:1px #df3d22;text-shadow:4px 4px 0 #df3d22,8px 8px 0 #090809;transform:skewX(-4deg) scaleX(.94)}
+.profile-copy h2 em{display:inline-block;transform:skewX(-3deg)}
+.section-heading h2 em,.commission-intro h2 em,.contact-section h2 em{display:inline-block;transform:skewX(-4deg)}
+.art-card:nth-child(4n+1){--accent:#e33b24}
+.art-card:nth-child(4n+2){--accent:#d3ed42}
+.art-card:nth-child(4n+3){--accent:#2fd8e9}
+.art-card:nth-child(4n){--accent:#ed4e9a}
+.art-card__visual,.art-card:nth-child(3n+2) .art-card__visual,.art-card:nth-child(3n) .art-card__visual{border-color:var(--accent);box-shadow:4px 4px 0 color-mix(in srgb,var(--accent) 22%,transparent)}
+.art-card:hover .art-card__visual{border-color:var(--accent);box-shadow:6px 6px 0 color-mix(in srgb,var(--accent) 30%,transparent)}
+.art-card__index{border-left:2px solid var(--accent)}
+.art-card__caption span{color:var(--accent)}
+.art-card__caption strong{font-family:var(--font-display);letter-spacing:-.035em;text-transform:uppercase}
+@media(max-width:780px){
+ .corner-ribbon--far{top:-3.1rem;left:-7.8rem;width:490px;height:38px}
+ .corner-ribbon--near{right:-10rem;bottom:-3.6rem;width:690px;height:66px;filter:blur(2.5px);opacity:.36}
+ .project-detail__visual::after{font-size:clamp(7rem,26vw,13rem)}
+}
+@media(max-width:560px){
+ .corner-ribbon--far{top:-2.2rem;left:-7rem;width:360px;height:27px;filter:blur(.5px)}
+ .corner-ribbon--near{right:-8rem;bottom:-2.8rem;width:540px;height:48px;filter:blur(2px);opacity:.32}
+ .hero .corner-ribbon--far{top:-2.3rem;left:-7rem}
+ .hero .corner-ribbon--near{right:-8rem;bottom:-2.8rem}
+ .project-detail__copy h2{text-shadow:3px 3px 0 #ef4c30,5px 5px 0 #ef4c3020}
+}
+@media(prefers-reduced-motion:reduce){
+ .corner-ribbons{display:none}
+}
