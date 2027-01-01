@@ -878,3 +878,9 @@ body.fx-off .screen-overlay{display:none}
 .wordmark__mark img{display:block;width:100%;height:100%;object-fit:contain}
 .profile-portrait__stamp{display:flex;align-items:center;gap:.4rem}
 .profile-portrait__stamp img{display:block;width:24px;height:24px;object-fit:contain}
+.profile-copy__intro{max-width:42rem;margin:0 0 1.35rem;color:#292826;font:500 clamp(1rem,1.25vw,1.15rem)/1.58 var(--font-body)}
+.profile-copy__intro-text{display:block}
+.profile-copy__intro-text.is-decoding{color:#d94327;font-family:var(--font-terminal);font-size:1.15em;letter-spacing:.025em}
+.profile-copy__intro-accessible{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.profile-portrait img{object-fit:cover;object-position:52% center}
+@media(max-width:560px){.profile-copy__intro{font-size:1rem;line-height:1.5}}

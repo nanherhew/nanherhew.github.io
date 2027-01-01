@@ -494,6 +494,42 @@
     });
   }
 
+  function setupScrollDecode() {
+    const target = $("artistIntroDecode");
+    if (!target || reducedMotion || !("IntersectionObserver" in window)) return;
+    const finalText = target.textContent;
+    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      target.classList.add("is-decoding");
+      const startedAt = performance.now();
+      const duration = 1250;
+      const render = (now) => {
+        const progress = Math.min(1, (now - startedAt) / duration);
+        const resolvedCount = Math.floor(progress * finalText.length);
+        let frame = "";
+        for (let index = 0; index < finalText.length; index += 1) {
+          const character = finalText[index];
+          if (!/[a-z0-9]/i.test(character) || index < resolvedCount) {
+            frame += character;
+          } else {
+            frame += alphabet[Math.floor(Math.random() * alphabet.length)];
+          }
+        }
+        target.textContent = frame;
+        if (progress < 1) {
+          window.requestAnimationFrame(render);
+        } else {
+          target.textContent = finalText;
+          target.classList.remove("is-decoding");
+        }
+      };
+      window.requestAnimationFrame(render);
+    }, { threshold: 0.35 });
+    observer.observe(target);
+  }
+
   function setupRevealsAndNav() {
     if (!("IntersectionObserver" in window)) return;
     if (!reducedMotion) {
@@ -529,6 +565,7 @@
     setupMonitor();
     setupVisualEffects();
     setupRevealsAndNav();
+    setupScrollDecode();
     setupParallax();
     setupAboutThoughts();
     discoverWorks().then((files) => {
