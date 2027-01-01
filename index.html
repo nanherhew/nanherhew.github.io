@@ -62,7 +62,6 @@
     </nav>
     <div class="header-actions">
       <button id="monitorToggle" class="utility-button" type="button" aria-expanded="false" aria-controls="studioMonitor"><span class="heartbeat-dot" aria-hidden="true"></span>Monitor</button>
-      <button id="soundToggle" class="utility-button" type="button" aria-pressed="false"><span aria-hidden="true">♫</span><span id="soundLabel">Sound off</span></button>
     </div>
   </header>
 
@@ -74,7 +73,6 @@
       <div class="brain-reading"><span>COGNITIVE ACTIVITY</span><strong><span id="brainValue">84</span><small>%</small></strong><div class="brain-meter" role="progressbar" aria-label="Brain activity" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84"><i id="brainMeterFill"></i></div></div>
     </div>
     <p class="monitor-note"><span>NOTE / 03</span>“The activity is falling. It may go dark at any moment.”</p>
-    <label class="monitor-volume" for="musicVolume"><span>OUTPUT</span><input id="musicVolume" type="range" min="0" max="100" value="18"><output id="musicVolumeValue" for="musicVolume">18%</output></label>
     <button id="motionToggle" class="monitor-fx" type="button" aria-pressed="true"><span>SCREEN EFFECTS</span><b id="motionLabel">ON</b></button>
   </aside>
 
@@ -82,7 +80,6 @@
     <section class="hero" id="top" aria-labelledby="introTitle">
       <div class="corner-ribbons" aria-hidden="true"><span class="corner-ribbon corner-ribbon--far" data-parallax="3"></span><span class="corner-ribbon corner-ribbon--near"></span><span class="corner-ribbon corner-ribbon--dash"></span></div>
       <div class="hero__grid" aria-hidden="true"></div>
-      <div class="hero__collage" aria-hidden="true"><img src="./arts/retro-desk-collage.png" alt="" fetchpriority="high"></div>
       <div class="hero__topline"><span>NH / NANHER HEW</span><span>CHARACTER ART · VISUAL DESIGN</span><span>2026</span></div>
       <span class="hero__corner-mark" aria-hidden="true">↙</span>
       <div class="hero__copy">
@@ -187,9 +184,6 @@
   </dialog>
 
   <div class="screen-overlay" aria-hidden="true"></div>
-  <audio id="entryTerminal" src="./arts/sfx/entry-click.mp3" preload="none"></audio>
-  <audio id="entryPortal" src="./arts/sfx/entry-authorize.mp3" preload="none"></audio>
-  <audio id="ambientMusic" src="./arts/ambient.mp3" preload="none" loop></audio>
   <div id="announcer" class="visually-hidden" aria-live="polite"></div>
 </body>
 </html>

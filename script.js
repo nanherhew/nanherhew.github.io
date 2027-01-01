@@ -345,13 +345,6 @@
     sessionSet("nh-control-phrase-v1", phrase);
     $("accessWhisper").textContent = phrase;
 
-    const playEntrySound = (audio, volume) => {
-      audio.currentTime = 0;
-      audio.volume = volume;
-      const playback = audio.play();
-      if (playback && typeof playback.catch === "function") playback.catch(() => {});
-    };
-
     let loadTimer = 0;
     let authTimer = 0;
     const startLoading = () => {
@@ -362,7 +355,6 @@
       $("accessProgressFill").style.transform = "scaleX(0)";
       $("accessPercent").textContent = "00%";
       $("accessOpening").querySelector('[role="progressbar"]').setAttribute("aria-valuenow", "0");
-      playEntrySound($("entryTerminal"), 0.5);
 
       const startedAt = performance.now();
       const progress = $("accessOpening").querySelector('[role="progressbar"]');
@@ -401,7 +393,6 @@
       if (gate.dataset.stage !== "authorization") return;
       window.clearTimeout(authTimer);
       gate.dataset.stage = "departing";
-      playEntrySound($("entryPortal"), 0.68);
       transition.classList.add("is-active");
       const timing = reducedMotion ? { reveal: 80, end: 220 } : { reveal: 650, end: 1400 };
       window.setTimeout(() => {
@@ -439,34 +430,7 @@
     window.setInterval(update, 1000);
   }
 
-  function setupAudioAndEffects() {
-    const player = $("ambientMusic");
-    const toggle = $("soundToggle");
-    const slider = $("musicVolume");
-    const label = $("soundLabel");
-    player.volume = Number(slider.value) / 100;
-    $("musicVolumeValue").value = slider.value + "%";
-    $("musicVolumeValue").textContent = slider.value + "%";
-    slider.addEventListener("input", () => {
-      player.volume = Number(slider.value) / 100;
-      $("musicVolumeValue").value = slider.value + "%";
-      $("musicVolumeValue").textContent = slider.value + "%";
-    });
-    toggle.addEventListener("click", async () => {
-      if (player.paused) {
-        try {
-          await player.play();
-          toggle.setAttribute("aria-pressed", "true");
-          label.textContent = "Sound on";
-        } catch {
-          label.textContent = "Unavailable";
-        }
-      } else {
-        player.pause();
-        toggle.setAttribute("aria-pressed", "false");
-        label.textContent = "Sound off";
-      }
-    });
+  function setupVisualEffects() {
     $("motionToggle").addEventListener("click", () => {
       const activeFx = $("motionToggle").getAttribute("aria-pressed") === "true";
       $("motionToggle").setAttribute("aria-pressed", String(!activeFx));
@@ -563,7 +527,7 @@
     setupAgeGate();
     setupLightbox();
     setupMonitor();
-    setupAudioAndEffects();
+    setupVisualEffects();
     setupRevealsAndNav();
     setupParallax();
     setupAboutThoughts();
